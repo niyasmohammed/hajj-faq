@@ -2,830 +2,1466 @@
 <html lang="ml">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ഹജ്ജ് 2027 - FAQ</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="theme-color" content="#1b5e20">
+    <title>ഹജ്ജ് 2027 (1448 H) - FAQ</title>
     <style>
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        html { scroll-behavior: smooth; }
         body {
-            font-family: Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Manjari', 'Arial', sans-serif;
             background-color: #f4f9f5;
             color: #333;
             margin: 0;
             padding: 0;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            padding-bottom: env(safe-area-inset-bottom);
         }
+
+        /* ============ HEADER ============ */
         .header {
-            background-color: #1b5e20;
+            background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%);
             color: #fff;
-            padding: 30px 20px;
+            padding: 24px 16px 20px;
             text-align: center;
-            border-bottom: 5px solid #d4af37;
+            border-bottom: 4px solid #d4af37;
         }
-        .header h1 {
-            margin: 0;
-            font-size: 2.2em;
+        .header h1 { margin: 0; font-size: 1.6em; line-height: 1.3; }
+        .header .subtitle { margin: 6px 0 0 0; color: #c8e6c9; font-size: 0.95em; }
+        .header .meta { margin-top: 8px; color: #d4af37; font-size: 0.8em; }
+
+        /* ============ SEARCH ============ */
+        .search-bar {
+            background: #fff;
+            padding: 10px 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 101;
         }
-        .header p {
-            margin: 10px 0 0 0;
-            color: #c8e6c9;
+        .search-wrap {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .search-wrap input {
+            width: 100%;
+            padding: 12px 40px 12px 40px;
+            border: 2px solid #c8e6c9;
+            border-radius: 24px;
+            font-size: 16px; /* prevents iOS zoom */
+            outline: none;
+            font-family: inherit;
+        }
+        .search-wrap input:focus { border-color: #1b5e20; }
+        .search-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #1b5e20;
             font-size: 1.1em;
+            pointer-events: none;
         }
-        .container {
-            max-width: 1200px;
-            margin: 30px auto;
-            padding: 0 20px;
+        .search-clear {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #ddd;
+            border: none;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+            display: none;
+            font-size: 12px;
+            line-height: 1;
+        }
+        .search-clear.visible { display: block; }
+
+        /* ============ MOBILE TAB BAR ============ */
+        .nav-tabs {
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 58px;
+            z-index: 100;
+            border-bottom: 2px solid #d4af37;
+            overflow: hidden;
+        }
+        .nav-tabs-inner {
             display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-            justify-content: center;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            padding: 0 4px;
+            scroll-snap-type: x proximity;
+        }
+        .nav-tabs-inner::-webkit-scrollbar { display: none; }
+        .nav-tab {
+            flex: 0 0 auto;
+            padding: 12px 14px;
+            cursor: pointer;
+            color: #555;
+            font-weight: 600;
+            font-size: 0.85em;
+            border-bottom: 3px solid transparent;
+            transition: color 0.2s, background 0.2s;
+            white-space: nowrap;
+            scroll-snap-align: center;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+        }
+        .nav-tab:active { background: #f1f8e9; }
+        .nav-tab.active { color: #1b5e20; border-bottom-color: #d4af37; background: #f1f8e9; }
+
+        /* ============ CONTAINER ============ */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 16px 12px;
         }
         .category-card {
             background: #fff;
-            border-radius: 10px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-            width: 100%;
-            max-width: 550px;
-            padding: 20px;
-            border-top: 5px solid #1b5e20;
-            box-sizing: border-box;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            margin-bottom: 16px;
+            padding: 16px;
+            border-top: 4px solid #1b5e20;
         }
+        .category-card.hidden { display: none; }
         .category-title {
             color: #1b5e20;
             text-align: center;
-            font-size: 1.4em;
-            margin-top: 0;
-            padding-bottom: 15px;
+            font-size: 1.15em;
+            margin: 0 0 16px 0;
+            padding-bottom: 12px;
             border-bottom: 2px dashed #d4af37;
-            margin-bottom: 20px;
+            line-height: 1.4;
         }
-        details {
-            background: #fdfdfd;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            margin-bottom: 10px;
-        }
-        summary {
-            padding: 15px;
-            font-weight: bold;
-            cursor: pointer;
-            background: #f8f9fa;
+
+        /* ============ SUB-SECTIONS ============ */
+        .sub-section { margin-bottom: 18px; }
+        .sub-section:last-child { margin-bottom: 0; }
+        .sub-section-title {
             color: #2c3e50;
-            font-size: 1.05em;
-            list-style: none;
+            font-size: 0.95em;
+            margin: 0 0 10px 0;
+            padding: 8px 12px;
+            background: #e8f5e9;
+            border-left: 4px solid #d4af37;
+            border-radius: 4px;
+            font-weight: 700;
+        }
+
+        /* ============ FAQ BOXES (collapsible cards) ============ */
+        .faq-box {
+            background: #fdfdfd;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            overflow: hidden;
+            transition: box-shadow 0.2s;
+        }
+        .faq-box:hover { box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+        .faq-box.open { box-shadow: 0 4px 12px rgba(0,0,0,0.1); border-color: #c8e6c9; }
+
+        .faq-question {
+            padding: 14px 44px 14px 14px;
+            font-weight: 600;
+            cursor: pointer;
+            background: #fff;
+            color: #2c3e50;
+            font-size: 0.95em;
+            line-height: 1.5;
             position: relative;
+            min-height: 48px;
+            display: flex;
+            align-items: center;
+            user-select: none;
+            -webkit-user-select: none;
         }
-        summary::-webkit-details-marker {
-            display: none;
-        }
-        summary:after {
+        .faq-question::after {
             content: "+";
             position: absolute;
-            right: 15px;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
             color: #d4af37;
-            font-size: 1.4em;
+            font-size: 1.5em;
             font-weight: bold;
+            width: 26px;
+            height: 26px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f1f8e9;
+            border-radius: 50%;
+            transition: transform 0.2s, color 0.2s;
+            line-height: 1;
         }
-        details[open] summary:after {
-            content: "-";
+        .faq-box.open .faq-question::after {
+            content: "−";
             color: #1b5e20;
+            background: #c8e6c9;
         }
-        details[open] summary {
-            background: #e8f5e9;
-            color: #1b5e20;
-            border-bottom: 1px solid #ddd;
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
         }
-        .answer {
-            padding: 15px;
+        .faq-box.open .faq-answer { max-height: 3000px; }
+        .faq-answer-inner {
+            padding: 4px 14px 14px;
             color: #555;
-            line-height: 1.6;
+            line-height: 1.7;
+            font-size: 0.92em;
+            border-top: 1px solid #e8f5e9;
+            background: #fafafa;
         }
+        .faq-answer-inner ul, .faq-answer-inner ol { padding-left: 20px; margin: 6px 0; }
+        .faq-answer-inner li { margin-bottom: 6px; }
+        .faq-answer-inner strong { color: #1b5e20; }
+        .faq-answer-inner table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 8px 0;
+            font-size: 0.88em;
+            display: block;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .faq-answer-inner th,
+        .faq-answer-inner td {
+            padding: 6px 8px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        .faq-answer-inner th { background: #e8f5e9; }
+
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #1976d2;
+            padding: 10px 12px;
+            margin: 8px 0;
+            border-radius: 4px;
+            font-size: 0.92em;
+        }
+        .warning-box {
+            background: #ffebee;
+            border-left: 4px solid #c62828;
+            padding: 10px 12px;
+            margin: 8px 0;
+            border-radius: 4px;
+            font-size: 0.92em;
+        }
+
+        /* ============ FOOTER ============ */
         .footer {
             text-align: center;
-            padding: 20px;
+            padding: 20px 16px;
             background: #e8f5e9;
             color: #555;
-            margin-top: 40px;
+            margin-top: 30px;
             border-top: 2px solid #1b5e20;
+            font-size: 0.85em;
+            padding-bottom: calc(20px + env(safe-area-inset-bottom));
         }
+        .footer strong { color: #1b5e20; }
+        .no-results {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+            color: #888;
+            font-size: 1em;
+        }
+
+        /* ============ MOBILE-ONLY TWEAKS ============ */
+        @media (max-width: 600px) {
+            .header { padding: 18px 12px 16px; }
+            .header h1 { font-size: 1.35em; }
+            .header .subtitle { font-size: 0.88em; }
+            .header .meta { font-size: 0.75em; }
+            .container { padding: 12px 10px; }
+            .category-card { padding: 14px 12px; border-radius: 10px; }
+            .category-title { font-size: 1.05em; }
+            .faq-question { font-size: 0.92em; padding: 12px 42px 12px 12px; }
+            .faq-answer-inner { font-size: 0.88em; }
+            .nav-tab { font-size: 0.8em; padding: 11px 12px; }
+        }
+
+        /* ============ DESKTOP ENHANCEMENTS ============ */
+        @media (min-width: 768px) {
+            .header h1 { font-size: 2em; }
+            .container { padding: 20px; }
+            .category-card { padding: 22px; }
+            .faq-question { font-size: 1em; padding: 15px 50px 15px 16px; }
+        }
+
+        /* ============ BACK TO TOP ============ */
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #1b5e20;
+            color: #fff;
+            border: none;
+            font-size: 1.4em;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            display: none;
+            z-index: 99;
+            transition: transform 0.2s;
+        }
+        .back-to-top.visible { display: flex; align-items: center; justify-content: center; }
+        .back-to-top:active { transform: scale(0.9); }
     </style>
 </head>
 <body>
 
     <div class="header">
-        <h1>🕋 ഹജ്ജ് 2027</h1>
-        <p>സംശയങ്ങളും മറുപടികളും (Frequently Asked Questions)</p>
+        <h1>🕋 ഹജ്ജ് 2027 (1448 H)</h1>
+        <p class="subtitle">ഔദ്യോഗിക മാർഗ്ഗനിർദ്ദേശങ്ങൾ FAQ</p>
+        <p class="meta">Haj Committee of India (HCoI) | ഇന്ത്യൻ ഹജ്ജ് കമ്മിറ്റി</p>
     </div>
+
+    <div class="search-bar">
+        <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchInput" placeholder="സംശയം തിരയുക..." inputmode="search" autocomplete="off">
+            <button class="search-clear" id="searchClear" aria-label="Clear search">✕</button>
+        </div>
+    </div>
+
+    <nav class="nav-tabs" aria-label="Categories">
+        <div class="nav-tabs-inner">
+            <div class="nav-tab active" data-target="general">📋 പൊതുവിവരങ്ങൾ</div>
+            <div class="nav-tab" data-target="eligibility">✅ യോഗ്യത</div>
+            <div class="nav-tab" data-target="application">📝 അപേക്ഷ</div>
+            <div class="nav-tab" data-target="cover">👨‍👩‍👧‍👦 കവർ</div>
+            <div class="nav-tab" data-target="quota">📊 ക്വാട്ട & ഖുറ</div>
+            <div class="nav-tab" data-target="payment">💰 പേയ്മെന്റ്</div>
+            <div class="nav-tab" data-target="cancellation">❌ റദ്ദാക്കൽ</div>
+            <div class="nav-tab" data-target="embarkation">🛫 EP</div>
+            <div class="nav-tab" data-target="flight">✈️ വിമാനം</div>
+            <div class="nav-tab" data-target="accommodation">🏨 താമസം</div>
+            <div class="nav-tab" data-target="baggage">🧳 ലഗേജ്</div>
+            <div class="nav-tab" data-target="health">🏥 ആരോഗ്യം</div>
+            <div class="nav-tab" data-target="rules">⚖️ നിയമങ്ങൾ</div>
+            <div class="nav-tab" data-target="contact">📞 ബന്ധപ്പെടാം</div>
+        </div>
+    </nav>
 
     <div class="container">
-        <div class="category-card">
-<h2 class="category-title">പൊതുവിവരങ്ങളും അപേക്ഷാ നടപടികളും (General Info)</h2>
 
-        <details>
-            <summary>ഹജ്ജ് 2027 മാർഗ്ഗനിർദ്ദേശങ്ങൾ പുറപ്പെടുവിക്കുന്നത് ആരാണ്?</summary>
-            <div class="answer">ഇന്ത്യൻ ഹജ്ജ് കമ്മിറ്റി (HCoI) ആണ് ഈ മാർഗ്ഗനിർദ്ദേശങ്ങൾ പുറപ്പെടുവിക്കുന്നത്.</div>
-        </details>
+        <!-- ========== GENERAL ========== -->
+        <section class="category-card" id="general">
+            <h2 class="category-title">പൊതുവിവരങ്ങൾ (General Information)</h2>
+
+            <div class="sub-section">
+                <h3 class="sub-section-title">🏛️ അധികൃത സ്ഥാപനങ്ങൾ</h3>
+
+                <div class="faq-box">
+                    <div class="faq-question">ഹജ്ജ് 2027-ന്റെ മാർഗ്ഗനിർദ്ദേശങ്ങൾ പുറപ്പെടുവിക്കുന്നത് ആരാണ്?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">ഹജ്ജ് കമ്മിറ്റി ആക്ട് 2002 (Act No. 35 of 2002) പ്രകാരം ന്യൂനപക്ഷ കാര്യ മന്ത്രാലയത്തിന് കീഴിലുള്ള ഒരു നിയമസഭാ സ്ഥാപനമായ <strong>ഇന്ത്യൻ ഹജ്ജ് കമ്മിറ്റി (HCoI)</strong> ആണ് ഈ മാർഗ്ഗനിർദ്ദേശങ്ങൾ പുറപ്പെടുവിക്കുന്നത്.</div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">സൗദിയിൽ ഹാജിമാരുടെ കാര്യങ്ങൾ നോക്കുന്നത് ആരാണ്?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner"><strong>ജിദ്ദയിലെ ഇന്ത്യൻ കോൺസുലേറ്റ് ജനറൽ (CGI)</strong> ആണ് ജിദ്ദ/മദീന വിമാനത്താവളത്തിൽ എത്തുന്നതുമുതൽ സൗദിയിലെ താമസകാലത്തും ഹാജിമാരുടെ കാര്യങ്ങൾ നോക്കുന്നത്.</div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">വ്യോമയാന കാര്യങ്ങൾ ഏത് മന്ത്രാലയമാണ് കൈകാര്യം ചെയ്യുന്നത്?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner"><strong>വ്യോമയാന മന്ത്രാലയം (MoCA)</strong> ആണ് ഹജ്ജ് തീർത്ഥാടകരുടെ എയർ ചാർട്ടർ ക്രമീകരണങ്ങൾക്കുള്ള നോഡൽ ഏജൻസി.</div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">ആരോഗ്യ സേവനങ്ങൾ ഏത് മന്ത്രാലയം നൽകുന്നു?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner"><strong>ആരോഗ്യ കുടുംബക്ഷേമ മന്ത്രാലയം (MoH&amp;FW)</strong> ആണ് ഹജ്ജ് കാലത്ത് വാക്സിനേഷനും മറ്റ് മെഡിക്കൽ സഹായങ്ങളും ഏർപ്പെടുത്തുന്നത്.</div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">ഷിയാ വിഭാഗക്കാർക്ക് തിരഞ്ഞെടുക്കാവുന്ന മീകാത്ത് ഏതാണ്?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner"><strong>ജോഹ്ഫ (JOHFA)</strong> ആണ് ഷിയാ തീർത്ഥാടകർക്കുള്ള മീകാത്ത്. ഇത് തിരഞ്ഞെടുക്കുന്ന പക്ഷം അധിക തുക അടക്കേണ്ടി വരും (തുക പിന്നീട് അറിയിക്കും).</div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">സ്വകാര്യ ഏജൻസികളെ ഹജ്ജ് കമ്മിറ്റി ചുമതലപ്പെടുത്തിയിട്ടുണ്ടോ?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">ഇല്ല, HCoI ഒരു സ്വകാര്യ വ്യക്തിക്കും ഏജൻസിക്കും അസോസിയേഷനും അതിന്റെ പേരിൽ പ്രവർത്തിക്കാൻ അംഗീകാരം നൽകുന്നില്ല. HCoI എന്ന പേരിൽ പണം ആവശ്യപ്പെടുന്നവരെക്കുറിച്ച് ഉടൻ CEO-യെ അറിയിക്കണം.</div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">HCoI-യുമായി ബന്ധപ്പെടുന്നത് എങ്ങനെ?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">
+                        <strong>ആസ്ഥാനം:</strong> Haj Committee of India, 7-A, MRA Marg, Mumbai – 400001<br>
+                        <strong>Email:</strong> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="1b787e7435737a7178747676726f6f7e7e5b757278357275">[email&#160;protected]</a><br>
+                        <strong>Fax:</strong> 022-22630461<br>
+                        <strong>ഹജ്ജ് ഇൻഫർമേഷൻ സെന്റർ:</strong> +91-22-22107070 (<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="d3b0bcbea3b0b6bfbffdbbb0ba93b4bca5fdbabd">[email&#160;protected]</a>)
+                    </div></div>
+                </div>
+            </div>
+
+            <div class="sub-section">
+                <h3 class="sub-section-title">📌 പ്രധാന നയങ്ങൾ</h3>
+
+                <div class="faq-box">
+                    <div class="faq-question">"ജീവിതത്തിൽ ഒരിക്കൽ" എന്ന നയം എന്താണ്?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">HCoI വഴി ഒരാൾക്ക് ജീവിതത്തിൽ <strong>ഒരിക്കൽ മാത്രമേ</strong> ഹജ്ജ് ചെയ്യാൻ കഴിയൂ. മുമ്പ് HCoI വഴി ഹജ്ജ് ചെയ്തവർക്ക് 2027-ലെ അപേക്ഷിക്കാൻ അർഹതയില്ല. <em>എന്നാൽ 65+ പ്രായക്കാരുടെ സഹായിയായോ LWM സ്ത്രീയുടെ മഹ്‌റമായോ അപേക്ഷിക്കാം.</em></div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">ഹജ്ജ് 2027-ലേക്ക് ആരൊക്കെ അപേക്ഷിക്കാം?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">ഇന്ത്യൻ മുസ്‌ലിം പൗരന്മാർ, ശാരീരികവും സാമ്പത്തികവും ആയി യോഗ്യതയുള്ളവർ, യോഗ്യത മാനദണ്ഡങ്ങൾ പാലിക്കുന്നവർ അപേക്ഷിക്കാം. സൗദി അറേബ്യയുടെ നിർദ്ദേശങ്ങൾ അനുസരിച്ചായിരിക്കും അന്തിമ തീരുമാനം.</div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">സൗദി അറേബ്യയിൽ എത്തുമ്പോൾ നിർബന്ധമായും കരുതേണ്ട കാർഡ് ഏതാണ്?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner"><strong>നുസുക് കാർഡ് (Nusuk Card)</strong> നിർബന്ധമാണ്. ഇത് KSA നൽകുന്ന ഒരു നിർബന്ധിത തിരിച്ചറിയൽ രേഖയാണ്. ഇല്ലാത്ത പക്ഷം സേവനങ്ങൾ നിഷേധിക്കപ്പെടുകയോ സൗദി അധികൃതർ തടയുകയോ ചെയ്യും.</div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">HCoI യുടെ "No Profit No Loss" നയം എന്താണ്?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">HCoI ഒരു <strong>"ലാഭവും നഷ്ടവും ഇല്ലാത്ത"</strong> അടിസ്ഥാനത്തിൽ പൊതു സേവനം നൽകുന്ന സ്ഥാപനമാണ്. <strong>ഉപഭോക്തൃ സംരക്ഷണ നിയമം 2019-ന്റെ പരിധിയിൽ HCoI വരില്ല</strong>, അതിനാൽ ഈ നിയമം പ്രകാരം നഷ്ടപരിഹാരം ക്ലെയിം ചെയ്യാൻ കഴിയില്ല.</div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== ELIGIBILITY ========== -->
+        <section class="category-card hidden" id="eligibility">
+            <h2 class="category-title">യോഗ്യതകളും മാനദണ്ഡങ്ങളും (Eligibility)</h2>
+
+            <div class="sub-section">
+                <h3 class="sub-section-title">✅ അടിസ്ഥാന യോഗ്യത</h3>
+
+                <div class="faq-box">
+                    <div class="faq-question">ആർക്കൊക്കെ അപേക്ഷിക്കാം?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">ശാരീരികവും സാമ്പത്തികവും ആയി യോഗ്യതയുള്ള ഏതൊരു ഇന്ത്യൻ മുസ്‌ലിം പൗരനും അപേക്ഷിക്കാം. എന്നാൽ താഴെ പറയുന്ന വ്യക്തികൾക്ക് അപേക്ഷിക്കാൻ കഴിയില്ല.</div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">മുൻപ് ഹജ്ജ് ചെയ്തവർക്ക് വീണ്ടും അപേക്ഷിക്കാമോ?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner"><strong>ഇല്ല</strong> — "ജീവിതത്തിൽ ഒരിക്കൽ" നയം അനുസരിച്ച് HCoI വഴി മുമ്പ് ഹജ്ജ് ചെയ്തവർക്ക് 2027-ലെ അപേക്ഷിക്കാൻ കഴിയില്ല. <em>എന്നാൽ 65+ തീർത്ഥാടകരുടെ സഹായിയായോ സ്ത്രീകളുടെ മഹ്‌റമായോ അപേക്ഷിക്കാം (അധിക ചാർജ് ബാധകം).</em></div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">പാസ്സ്‌പോർട്ട് സംബന്ധമായ യോഗ്യത എന്താണ്?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">അപേക്ഷ സ്വീകരിക്കുന്ന അവസാന തീയതിക്ക് മുമ്പ് ഇഷ്യൂ ചെയ്ത, <strong>31.12.2027 വരെ</strong> കാലാവധിയുള്ള, മെഷീൻ റീഡബിൾ ഇന്ത്യൻ അന്താരാഷ്ട്ര പാസ്സ്‌പോർട്ട് നിർബന്ധമാണ്.</div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">തെറ്റായ വിവരങ്ങൾ നൽകിയാൽ എന്ത് സംഭവിക്കും?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">അപേക്ഷ <strong>ഏത് ഘട്ടത്തിലും റദ്ദാക്കുകയും</strong> എംബാർക്കേഷൻ പോയിന്റിൽ വെച്ച് പോലും ഡീ-ബോർഡ് ചെയ്യുകയും ചെയ്യും. അടച്ച <strong>മുഴുവൻ തുകയും കണ്ടുകെട്ടുകയും</strong> ക്രിമിനൽ കേസ് ചുമത്തപ്പെടാനും സാധ്യതയുണ്ട്.</div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">കോടതി വിലക്കുള്ളവർക്ക് അപേക്ഷിക്കാമോ?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner"><strong>ഇല്ല</strong>, വിദേശയാത്ര നിരോധിച്ച് കോടതി ഉത്തരവുള്ളവർക്ക് അപേക്ഷിക്കാൻ കഴിയില്ല.</div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">18 വയസ്സിന് താഴെയുള്ളവർക്ക് അപേക്ഷിക്കാമോ?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner"><strong>15 വയസ്സിന് താഴെ</strong> ഉള്ള കുട്ടികൾക്ക് സൗദി നിയമം അനുസരിച്ച് അപേക്ഷിക്കാൻ കഴിയില്ല. 18 വയസ്സിന് താഴെയുള്ളവർക്ക് <strong>രക്ഷിതാക്കളുടെ/ഗാർഡിയന്റെ സമ്മതം</strong> ആവശ്യമാണ്.</div></div>
+                </div>
+            </div>
+
+            <div class="sub-section">
+                <h3 class="sub-section-title">🏥 ആരോഗ്യ യോഗ്യത (ആറ് ഒഴിവാക്കലുകൾ)</h3>
+
+                <div class="faq-box">
+                    <div class="faq-question">ഏതെല്ലാം ആരോഗ്യ അവസ്ഥക്കാർക്ക് അപേക്ഷിക്കാൻ കഴിയില്ല?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">
+                        <strong>1. പ്രധാന അവയവ തകരാറുകൾ:</strong>
+                        <ul>
+                            <li>ഡയാലിസിസ് ആവശ്യമുള്ള വൃക്ക തകരാർ</li>
+                            <li>കുറഞ്ഞ ശാരീരിക പ്രവർത്തനത്തിലും ലക്ഷണങ്ങളുള്ള ഹൃദ്രോഗം</li>
+                            <li>ഓക്സിജൻ സപ്പോർട്ട് ആവശ്യമുള്ള ശ്വാസകോശ രോഗം</li>
+                            <li>കരൾ പരാജയത്തിന്റെ ലക്ഷണങ്ങളുള്ള ലിവർ സിറോസിസ്</li>
+                        </ul>
+                        <strong>2. ഗുരുതരമായ ന്യൂറോളജിക്കൽ/സൈക്യാട്രിക് ഡിസോർഡേഴ്സ്</strong><br>
+                        <strong>3. ഡിമെൻഷ്യ ഉള്ള പ്രായമായവർ</strong><br>
+                        <strong>4. ഗർഭത്തിന്റെ അവസാന 3 മാസം</strong> / ഹൈ-റിസ്ക് ഗർഭം<br>
+                        <strong>5. സജീവ പകർച്ചവ്യാധികൾ</strong> (ഓപ്പൺ ടിബി, വൈറൽ ഹെമറേജിക് ഫീവർ)<br>
+                        <strong>6. കീമോതെറാപ്പിയിലുള്ള ക്യാൻസർ രോഗികൾ</strong>
+                    </div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">എന്തുകൊണ്ടാണ് ഈ ആരോഗ്യ നിയന്ത്രണങ്ങൾ?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">ഹജ്ജ് കഠിനമായ തീർത്ഥാടനമാണ്, ഒരു ദിവസം <strong>25 കിലോമീറ്റർ വരെ നടക്കേണ്ടതുണ്ട്</strong>, കടുത്ത കാലാവസ്ഥയിൽ. 60 വയസ്സിന് മുകളിലുള്ളവർക്ക് MoHFW നിർദ്ദേശിക്കുന്ന പ്രത്യേക മെഡിക്കൽ സ്ക്രീനിംഗ് നടത്തും.</div></div>
+                </div>
+            </div>
+
+            <div class="sub-section">
+                <h3 class="sub-section-title">👵 65+ പ്രായക്കാർക്കുള്ള നിയമങ്ങൾ</h3>
+
+                <div class="faq-box">
+                    <div class="faq-question">65+ പ്രായക്കാർക്ക് ഒറ്റയ്ക്ക് അപേക്ഷിക്കാമോ?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner"><strong>ഇല്ല</strong>, 65 വയസ്സിന് മുകളിലുള്ള ഒരു തീർത്ഥാടകനും ഒറ്റയ്ക്ക് രജിസ്റ്റർ ചെയ്യപ്പെടില്ല. ഒരു <strong>സഹായി (companion) നിർബന്ധമാണ്</strong>.</div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">65+ സഹായിയുടെ പ്രായം, ബന്ധം എന്നിവയുടെ നിയമങ്ങൾ എന്താണ്?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">
+                        • സഹായിയുടെ പ്രായം: <strong>18 മുതൽ 65 വയസ്സ് വരെ</strong><br>
+                        • ബന്ധം: ഭർത്താവ്, ഭാര്യ, സഹോദരൻ, സഹോദരി, മകൻ, മകൾ, മരുമകൻ, മരുമകൾ, കൊച്ചുമകൻ, കൊച്ചുമകൾ, സഹോദരപുത്രൻ, സഹോദരപുത്രി <strong>മാത്രം</strong><br>
+                        • 65+ തീർത്ഥാടകനോ സഹായിയോ ഒറ്റയ്ക്ക് യാത്ര ചെയ്യാൻ അനുവദിക്കില്ല
+                    </div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">65+ ദമ്പതികൾ ആണെങ്കിൽ എത്ര സഹായികൾ വേണം?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">ഭർത്താവിനും ഭാര്യക്കും 65 വയസ്സിന് മുകളിലാണെങ്കിൽ, ഒരു കവറിൽ ആണെങ്കിൽ <strong>രണ്ട് സഹായികൾ (companions)</strong> ആവശ്യം, രക്തബന്ധം ഉള്ളവർ മാത്രം.</div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">65+ LWM സ്ത്രീയുടെ സഹായി ആരായിരിക്കണം?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">65+ LWM സ്ത്രീക്ക് സഹായി <strong>45 മുതൽ 60 വയസ്സുള്ള ഒരു സ്ത്രീ</strong> ആയിരിക്കണം (അപേക്ഷ ആരംഭ തീയതി അനുസരിച്ച്).</div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">65+ കാറ്റഗറിയിൽ ഒരു കവറിൽ എത്ര പേർ അപേക്ഷിക്കാം?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner"><strong>4 പേർ</strong> മാത്രം — 2 തീർത്ഥാടകർ (65+) + 2 സഹായികൾ (18-65). ഒന്നിച്ച് കവറുകൾ ചേർക്കാൻ കഴിയില്ല.</div></div>
+                </div>
+            </div>
+
+            <div class="sub-section">
+                <h3 class="sub-section-title">👩 LWM (Ladies Without Mehram) നയം</h3>
+
+                <div class="faq-box">
+                    <div class="faq-question">LWM കാറ്റഗറി എന്നാൽ എന്ത്?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">LWM (Ladies Without Mehram) എന്നാൽ <strong>പുരുഷ മഹ്‌റം ഇല്ലാതെ ഹജ്ജിന് പോകാൻ ആഗ്രഹിക്കുന്ന സ്ത്രീകൾ</strong> ആണ്. മസ്‌ലക് (school of thought) അനുവദിക്കുന്ന പക്ഷം ഇവർക്ക് ഗ്രൂപ്പായി യാത്ര ചെയ്യാം.</div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">LWM അപേക്ഷിക്കാനുള്ള ചുരുങ്ങിയ പ്രായം എത്ര?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner"><strong>45 വയസ്സ്</strong>. ഒരു LWM ഗ്രൂപ്പിൽ പരമാവധി <strong>5 സ്ത്രീകൾ</strong> അപേക്ഷിക്കാം. KSA നിബന്ധനകൾ അനുസരിച്ച്, ഒറ്റയ്ക്ക് ഒരു സ്ത്രീക്കും അപേക്ഷിക്കാം.</div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">65+ LWM ഗ്രൂപ്പിൽ സഹായി നിർബന്ധമാണോ?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner"><strong>അതെ</strong>, 65+ LWM സ്ത്രീകൾക്ക് 45-60 വയസ്സുള്ള ഒരു സ്ത്രീ സഹായി നിർബന്ധമാണ്, ഒരേ ഗ്രൂപ്പിൽ.</div></div>
+                </div>
+            </div>
+
+            <div class="sub-section">
+                <h3 class="sub-section-title">♿ പ്രത്യേക ആവശ്യക്കാർ (Divyangjan)</h3>
+
+                <div class="faq-box">
+                    <div class="faq-question">ദിവ്യാംഗരായവർക്ക് ആർക്കൊപ്പം യാത്ര ചെയ്യാം?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">മെഡിക്കൽ അധികൃതർ ഒറ്റയ്ക്ക് യാത്ര ചെയ്യാൻ കഴിയില്ല എന്ന് സർട്ടിഫൈ ചെയ്ത ദിവ്യാംഗർക്ക് <strong>18-60 വയസ്സുള്ള രക്തബന്ധക്കാരനോ പങ്കാളിയോ</strong> ആയ സഹായി ഹജ്ജ് യാത്രയുടെ എല്ലാ ഘട്ടങ്ങളിലും ഒപ്പം ഉണ്ടാകണം.</div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">ദിവ്യാംഗരുടെ സഹായി repeater ആകാമോ?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner"><strong>അതെ</strong>, കുടുംബത്തിൽ ആദ്യത്തെ ഹജ്ജിന് പോകുന്ന രക്തബന്ധക്കാരൻ ഇല്ലെന്ന സോളം ഡിക്ലറേഷൻ സമർപ്പിച്ച് repeater ആയ സഹായിയെ അനുവദിക്കും.</div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== APPLICATION ========== -->
+        <section class="category-card hidden" id="application">
+            <h2 class="category-title">അപേക്ഷാ നടപടികളും രേഖകളും (Application)</h2>
+
+            <div class="sub-section">
+                <h3 class="sub-section-title">🌐 എങ്ങനെ അപേക്ഷിക്കാം</h3>
+
+                <div class="faq-box">
+                    <div class="faq-question">അപേക്ഷ എവിടെ നിന്ന് നൽകണം?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">
+                        അപേക്ഷ പൂർണ്ണമായും <strong>ഓൺലൈൻ ആയിട്ടാണ്</strong>:<br>
+                        • <strong>വെബ്സൈറ്റ്:</strong> www.hajcommittee.gov.in<br>
+                        • <strong>മൊബൈൽ ആപ്പ്:</strong> Haj Suvidha App 2.0
+                    </div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">അപേക്ഷയുടെ അവസാന തീയതി എപ്പോഴാണ്?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner"><strong>20.07.2026</strong> ആണ് HAF സമർപ്പിക്കേണ്ട അവസാന തീയതി.</div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">Haj Suvidha App 2.0 എന്തിനാണ് ഉപയോഗിക്കേണ്ടത്?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">അപേക്ഷിക്കുന്ന ഘട്ടം മുതൽ തന്നെ Haj Suvidha App 2.0 ഡൗൺലോഡ് ചെയ്ത് സജീവമായി ഉപയോഗിക്കണം. ഖുറ ഫലം, പേയ്മെന്റ്, സ്ക്രീനിംഗ് തീയതികൾ, പ്രധാന അറിയിപ്പുകൾ എന്നിവ ലഭിക്കും.</div></div>
+                </div>
+            </div>
+
+            <div class="sub-section">
+                <h3 class="sub-section-title">📄 അപേക്ഷയിൽ അപ്‌ലോഡ് ചെയ്യേണ്ട രേഖകൾ</h3>
+
+                <div class="faq-box">
+                    <div class="faq-question">ഓൺലൈനായി അപ്‌ലോഡ് ചെയ്യേണ്ട രേഖകൾ ഏതെല്ലാം?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">
+                        1. <strong>പാസ്സ്‌പോർട്ട്:</strong> മെഷീൻ റീഡബിൾ ഇന്ത്യൻ അന്താരാഷ്ട്ര പാസ്സ്‌പോർട്ടിന്റെ ആദ്യ അവസാന പേജുകൾ<br>
+                        2. <strong>ഫോട്ടോ:</strong> വെളുത്ത പശ്ചാത്തലത്തിൽ പാസ്സ്‌പോർട്ട് സൈസ്, <strong>480px x 640px</strong><br>
+                        3. <strong>ബാങ്ക് രേഖ:</strong> ക്യാൻസൽ ചെയ്ത ചെക്ക് അല്ലെങ്കിൽ ബാങ്ക് പാസ് ബുക്ക്<br>
+                        4. <strong>വിലാസ തെളിവ്:</strong> ആധാർ, ബാങ്ക് പാസ് ബുക്ക്, വോട്ടർ ID, 3 മാസത്തിനുള്ളിലുള്ള യൂട്ടിലിറ്റി ബിൽ
+                    </div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">ആധാർ കാർഡ് നിർബന്ധമാണോ?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner"><strong>നിർബന്ധമില്ല</strong>. എന്നാൽ സൗകര്യത്തിനായി HAF-ൽ ആധാർ വിവരങ്ങൾ ചേർക്കുന്നത് നല്ലതാണ്.</div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">മൊബൈൽ നമ്പർ നൽകുന്നതിന്റെ പ്രാധാന്യം എന്ത്?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">HCoI/SHC എന്നിവ SMS, വോയ്‌സ് മെസേജ്, വാട്ട്സ്ആപ്പ് എന്നിവ വഴി പ്രധാന വിവരങ്ങൾ അയക്കും. <strong>ശരിയായ പ്രവർത്തനക്ഷമമായ മൊബൈൽ നമ്പർ നൽകണം</strong>.</div></div>
+                </div>
+            </div>
+
+            <div class="sub-section">
+                <h3 class="sub-section-title">✅ ഖുറയ്ക്ക് ശേഷം സമർപ്പിക്കേണ്ടവ</h3>
+
+                <div class="faq-box">
+                    <div class="faq-question">ഖുറയ്ക്ക് ശേഷം എന്തൊക്കെ രേഖകൾ സമർപ്പിക്കണം?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">തിരഞ്ഞെടുക്കപ്പെട്ട അപേക്ഷകർ ഒരാഴ്ചക്കുള്ളിൽ SHC-യിൽ ഇവ സമർപ്പിക്കണം:
+                        <ol>
+                            <li>HAF-ന്റെ ഡൗൺലോഡ് ചെയ്ത പ്രിന്റ്, സ്വയം ഒപ്പിട്ടത്</li>
+                            <li>പാസ്സ്‌പോർട്ടിന്റെ സ്വയം ഒപ്പിട്ട പകർപ്പ്</li>
+                            <li><strong>പാസ്സ്‌പോർട്ട് ഡിക്ലറേഷൻ ഫോം</strong></li>
+                            <li><strong>സോളം ഡിക്ലറേഷൻ & അണ്ടർടേക്കിംഗ്</strong></li>
+                            <li>മെഡിക്കൽ സ്ക്രീനിംഗ് & ഫിറ്റ്നസ് സർട്ടിഫിക്കറ്റ്</li>
+                            <li>അഡ്വാൻസ് ഹജ്ജ് തുക അടച്ച പേയ്-ഇൻ-സ്ലിപ്പ്</li>
+                        </ol>
+                    </div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== COVER ========== -->
+        <section class="category-card hidden" id="cover">
+            <h2 class="category-title">കവർ, നോമിനി, മഹ്‌റം (Cover System)</h2>
+
+            <div class="sub-section">
+                <h3 class="sub-section-title">👨‍👩‍👧‍👦 കവർ (Cover)</h3>
+
+                <div class="faq-box">
+                    <div class="faq-question">കവർ എന്നാൽ എന്താണ്?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">ഒരുമിച്ച് യാത്ര ചെയ്യുന്ന കുടുംബാംഗങ്ങളുടെയോ അടുത്ത ബന്ധുക്കളുടെയോ <strong>ഗ്രൂപ്പാണ് കവർ</strong>. എല്ലാവരും ഒരേ വിമാനത്തിൽ യാത്ര ചെയ്യും.</div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">ഒരു കവറിൽ ആർക്കൊക്കെ ഉൾപ്പെടുത്താം?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner"><strong>കുടുംബാംഗങ്ങളോ അടുത്ത ബന്ധുക്കളോ മാത്രം</strong>. രക്തബന്ധമുള്ളവർ മാത്രം ഉൾപ്പെടുത്തുക.</div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">ഒരു കവറിൽ പരമാവധി എത്ര പേർ അപേക്ഷിക്കാം?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">
+                        <strong>ജനറൽ കാറ്റഗറി:</strong> പരമാവധി 5 മുതിർന്നവർ<br>
+                        <strong>LWM കാറ്റഗറി:</strong> പരമാവധി 5 സ്ത്രീകൾ<br>
+                        <strong>65+ കാറ്റഗറി:</strong> 4 പേർ (2 തീർത്ഥാടകർ + 2 സഹായികൾ)
+                    </div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">ഒന്നിലധികം കവറുകൾ ചേർക്കാൻ കഴിയുമോ?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner"><strong>ഇല്ല</strong>, ഒന്നിലധികം കവറുകൾ ചേർക്കാനുള്ള സൗകര്യം ഇല്ല. ഖുറയ്ക്ക് ശേഷം കവർ വിഭജിക്കാനും (split) കഴിയില്ല.</div></div>
+                </div>
+            </div>
+
+            <div class="sub-section">
+                <h3 class="sub-section-title">👤 കവർ ഹെഡ്</h3>
+
+                <div class="faq-box">
+                    <div class="faq-question">കവർ ഹെഡ് ആരാണ്?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">ഗ്രൂപ്പിന്റെ <strong>മുഴുവൻ സാമ്പത്തിക-യാത്രാ ഉത്തരവാദിത്തവും വഹിക്കുന്ന പ്രധാന വ്യക്തി</strong> ആണ് കവർ ഹെഡ്. കവർ ഹെഡിന്റെ ബാങ്ക് അക്കൗണ്ട് വിവരങ്ങൾ നൽകേണ്ടത് നിർബന്ധം.</div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">കവർ ഹെഡ് റദ്ദാക്കിയാൽ എന്ത് ചെയ്യണം?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">കവർ ഹെഡ് സ്വയം അപേക്ഷ റദ്ദാക്കിയാൽ, കവറിലെ മറ്റ് <strong>പുരുഷ അംഗങ്ങളിൽ നിന്ന് മറ്റൊരാളെ പുതിയ കവർ ഹെഡ് ആയി നിർദ്ദേശിക്കണം</strong>.</div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">മഹ്‌റം റദ്ദാക്കിയാൽ എന്ത് സംഭവിക്കും?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">ഒരു പുരുഷ അംഗം കവറിലെ സ്ത്രീയുടെ മഹ്‌റം ആണെങ്കിൽ അയാൾ റദ്ദാക്കിയാൽ, കവറിലെ മറ്റ് പുരുഷ അംഗങ്ങളിൽ നിന്ന് മറ്റൊരു മഹ്‌റത്തെ നിർദ്ദേശിക്കണം, അല്ലാത്തപക്ഷം സ്ത്രീകളുടെ അപേക്ഷയും <strong>റദ്ദാക്കിയതായി കണക്കാക്കും</strong>. (മരണം/മെഡിക്കൽ കാരണങ്ങളിൽ മാത്രം മഹ്‌റം മാറ്റം അനുവദിക്കും.)</div></div>
+                </div>
+            </div>
+
+            <div class="sub-section">
+                <h3 class="sub-section-title">🔢 കവർ നമ്പർ & നോമിനി</h3>
+
+                <div class="faq-box">
+                    <div class="faq-question">കവർ നമ്പർ എങ്ങനെ ലഭിക്കും?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">SHC പ്രാഥമിക പരിശോധനയ്ക്ക് ശേഷം ഒരു <strong>കമ്പ്യൂട്ടർ ജനറേറ്റ് ചെയ്ത യൂണിക് നമ്പർ</strong> ആണ് കവർ നമ്പർ. ഇത് <strong>SMS വഴിയും ഹജ്ജ് കമ്മിറ്റി വെബ്സൈറ്റിലെ ലോഗിൻ വഴിയും</strong> ലഭിക്കും.</div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">നോമിനിയെ വെക്കുന്നത് എന്തിനാണ്?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">ഇന്ത്യയിലോ സൗദിയിലോ <strong>അടിയന്തര സാഹചര്യങ്ങളിൽ</strong> ബന്ധപ്പെടാൻ നോമിനിയെ വയ്ക്കണം. മരണം സംഭവിച്ചാൽ റീഫണ്ട്, ഇൻഷുറൻസ് ആനുകൂല്യങ്ങൾ എന്നിവ ലഭിക്കാൻ അടുത്ത ബന്ധുവായ നോമിനി ആയിരിക്കണം.</div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== QUOTA & QURRAH ========== -->
+        <section class="category-card hidden" id="quota">
+            <h2 class="category-title">ക്വാട്ട, ഖുറ, മുൻഗണന (Quota & Selection)</h2>
+
+            <div class="sub-section">
+                <h3 class="sub-section-title">📊 ക്വാട്ട വിതരണം</h3>
+
+                <div class="faq-box">
+                    <div class="faq-question">HCoI-ക്ക് ലഭിക്കുന്ന ക്വാട്ട എത്രയാണ്?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">ഇന്ത്യയ്ക്ക് സൗദി അനുവദിക്കുന്ന മൊത്തം ക്വാട്ടയുടെ <strong>70% HCoI-ക്കും 30% HGOs (Private Tour Operators)-നും</strong>.</div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">HCoI ക്വാട്ട എങ്ങനെ വിതരണം ചെയ്യുന്നു?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">
+                        <strong>ഘട്ടം I:</strong> 70% HCoI, 30% HGOs<br>
+                        <strong>ഘട്ടം II:</strong> SHIs-ന് 1:135 അനുപാതത്തിൽ സീറ്റുകൾ കഴിച്ച്, ബാക്കി സീറ്റുകൾ സംസ്ഥാനങ്ങൾക്ക് മുസ്‌ലിം ജനസംഖ്യയ്ക്ക് അനുസരിച്ച്<br>
+                        <strong>ഘട്ടം III:</strong> സംസ്ഥാന ക്വാട്ട ഖുറ വഴി<br>
+                        <strong>ഘട്ടം IV:</strong> മഹ്‌റത്തിന് 500, ജമ്മു കശ്മീരിന് 2000<br>
+                        <strong>ഘട്ടം V:</strong> ബാക്കി സർപ്ലസ് സീറ്റുകൾ മുസ്‌ലിം ജനസംഖ്യയ്ക്ക് അനുസരിച്ച്
+                    </div></div>
+                </div>
+            </div>
+
+            <div class="sub-section">
+                <h3 class="sub-section-title">🎯 മുൻഗണന ക്രമം</h3>
+
+                <div class="faq-box">
+                    <div class="faq-question">സീറ്റ് അനുവദിക്കുന്നതിനുള്ള മുൻഗണന ക്രമം എന്താണ്?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">
+                        <ol>
+                            <li><strong>65+ കാറ്റഗറി</strong> (LWM 65+ ഉൾപ്പെടെ), സഹായികളോടൊപ്പം</li>
+                            <li><strong>45-65 വയസ്സുള്ള LWM</strong> സ്ത്രീകൾ</li>
+                            <li><strong>ജനറൽ (Backlog):</strong> 2026-ലെ വെയിറ്റിംഗ് ലിസ്റ്റിലെ ആദ്യ 20%</li>
+                            <li><strong>ജനറൽ (Fresh)</strong> അപേക്ഷകർ</li>
+                        </ol>
+                    </div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">2026-ലെ വെയിറ്റിംഗ് ലിസ്റ്റിലുള്ളവർക്ക് പ്രത്യേക മുൻഗണനയുണ്ടോ?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner"><strong>അതെ</strong>, 2026-ലെ വെയിറ്റിംഗ് ലിസ്റ്റിലെ <strong>ആദ്യ 20% പേർക്ക്</strong> മുൻഗണനയുണ്ട്. കവറിലെ <strong>എല്ലാ</strong> അംഗങ്ങളും 2026-ൽ അപേക്ഷിച്ചവരായിരിക്കണം. 2026-ലെ കവർ നമ്പർ രേഖപ്പെടുത്തണം.</div></div>
+                </div>
+            </div>
+
+            <div class="sub-section">
+                <h3 class="sub-section-title">🎲 ഖുറ (Qurrah)</h3>
+
+                <div class="faq-box">
+                    <div class="faq-question">ഖുറ എങ്ങനെ നടത്തും?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">ഖുറ <strong>കമ്പ്യൂട്ടറൈസ്ഡ് ഡിജിറ്റൽ റാൻഡം സെലക്ഷൻ</strong> വഴിയാണ്. അപേക്ഷകളുടെ എണ്ണം ക്വാട്ടയെക്കാൾ കൂടുതലുള്ള സംസ്ഥാനങ്ങളിൽ ഖുറ നടത്തും.</div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">ഖുറ ഫലം എങ്ങനെ അറിയാം?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner"><strong>ഹജ്ജ് കമ്മിറ്റി വെബ്സൈറ്റ്, Haj Suvidha App, SMS</strong> എന്നിവ വഴി അറിയിക്കും.</div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== PAYMENT ========== -->
+        <section class="category-card hidden" id="payment">
+            <h2 class="category-title">പേയ്മെന്റ് & ചെലവുകൾ (Payments)</h2>
+
+            <div class="sub-section">
+                <h3 class="sub-section-title">💳 അടവ് രീതികൾ</h3>
+
+                <div class="faq-box">
+                    <div class="faq-question">പണം അടക്കാനുള്ള മാർഗ്ഗങ്ങൾ ഏതൊക്കെ?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">
+                        <strong>(a) ഓൺലൈൻ:</strong> www.hajcommittee.gov.in അല്ലെങ്കിൽ Haj Suvidha App വഴി
+                        <ul>
+                            <li>ക്രെഡിറ്റ് കാർഡ്</li>
+                            <li>ഡെബിറ്റ് കാർഡ്</li>
+                            <li>നെറ്റ് ബാങ്കിംഗ്</li>
+                        </ul>
+                        <strong>(b) ബാങ്ക് ശാഖകൾ വഴി:</strong> SBI/UBI ശാഖകളിൽ Bank Reference Number ഉപയോഗിച്ച്.
+                    </div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">Bank Reference Number എങ്ങനെ ലഭിക്കും?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">താത്കാലികമായി തിരഞ്ഞെടുക്കപ്പെട്ട ഓരോ തീർത്ഥാടകനും HCoI ഒരു <strong>യൂണിക് Bank Reference Number</strong> നൽകും.</div></div>
+                </div>
+            </div>
+
+            <div class="sub-section">
+                <h3 class="sub-section-title">💰 അഡ്വാൻസ് ഹജ്ജ് തുക</h3>
+
+                <div class="faq-box">
+                    <div class="faq-question">അഡ്വാൻസ് ഹജ്ജ് തുക എത്രയാണ്?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">മൊത്തം <strong>₹1,52,300</strong>:
+                        <ul>
+                            <li>അഡ്വാൻസ് ഹജ്ജ് തുക: <strong>₹1,50,000</strong></li>
+                            <li>മിസലേനിയസ് ഡ്യൂസ്: <strong>₹2,000</strong></li>
+                            <li>പ്രോസസ്സിംഗ് ഫീസ്: <strong>₹300</strong> (നോൺ-റീഫണ്ടബിൾ)</li>
+                        </ul>
+                    </div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">മിസലേനിയസ് ഡ്യൂസിന്റെ വിശദാംശങ്ങൾ എന്തെല്ലാം?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">
+                        ₹2,000 മിസലേനിയസ് ഡ്യൂസ് ഇങ്ങനെ വിഭജിച്ചിരിക്കുന്നു:<br>
+                        • എസ്റ്റാബ്ലിഷ്മെന്റ്/രേഖ ചാർജ്: ₹650<br>
+                        • ഓറിയന്റേഷൻ/ട്രെയിനിംഗ് (SHC): ₹300<br>
+                        • ഹാൻഡ്‌ലിംഗ് ചാർജ് (SHC): ₹350<br>
+                        • സപ്പോർട്ടിംഗ് ക്രമീകരണങ്ങൾ: ₹450<br>
+                        • ഹജ്ജ് ഹൗസ് സംഭാവന: ₹250
+                    </div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">ബാക്കി ഹജ്ജ് തുക എങ്ങനെ അടക്കണം?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">
+                        <strong>രണ്ട് ഗഡുക്കളായി</strong>:
+                        <ul>
+                            <li><strong>ഒന്നാം ഗഡു:</strong> ₹1,25,000 (ആദ്യ വെയിറ്റിംഗ് ലിസ്റ്റ് റിലീസിനൊപ്പം)</li>
+                            <li><strong>രണ്ടാം ഗഡു:</strong> ബാക്കി തുക <strong>2026 ഡിസംബർ 31-നകം</strong></li>
+                        </ul>
+                        നിശ്ചിത തീയതിക്കകം അടയ്ക്കാത്ത പക്ഷം സീറ്റ് റദ്ദാക്കും.
+                    </div></div>
+                </div>
+            </div>
+
+            <div class="sub-section">
+                <h3 class="sub-section-title">💱 മറ്റ് ചെലവുകൾ</h3>
+
+                <div class="faq-box">
+                    <div class="faq-question">സൗദി വിസ ഫീസ് ആർ അടക്കണം?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner"><strong>തീർത്ഥാടകർ തന്നെ</strong> വിസ ഫീസ് അടക്കണം. സൗദി ഹജ്ജ് അധികൃതർ അറിയിക്കുന്ന തുക ബാധകമായിരിക്കും.</div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">വിദേശ നാണയ വ്യതിയാനം ഉണ്ടായാൽ എന്ത് സംഭവിക്കും?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">സൗദി റിയാലിന്റെ വിനിമയ നിരക്കിൽ മാറ്റം വന്നാൽ <strong>അത് തീർത്ഥാടകരിൽ നിന്ന് ഈടാക്കും</strong>.</div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">പണം അടച്ചാൽ സീറ്റ് ഉറപ്പാണോ?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner"><strong>ഇല്ല</strong>. തെറ്റായ/അപൂർണ്ണമായ വിവരങ്ങൾ നൽകി സീറ്റ് ലഭിച്ചാൽ ഏത് ഘട്ടത്തിലും റദ്ദാക്കും.</div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">സൗദിയിൽ എത്ര കാഷ് കൊണ്ടുപോകാം?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">ഒരു കുടുംബ കവറിന് <strong>SAR 60,000 അല്ലെങ്കിൽ അതിന് തുല്യമായ വിലയുള്ള വസ്തുക്കൾ</strong> വരെ കൊണ്ടുപോകാം. അതിൽ കൂടുതൽ ആണെങ്കിൽ സൗദി കസ്റ്റംസ് നിയമം അനുസരിച്ച് <strong>ഡിക്ലയർ ചെയ്യണം</strong>.</div></div>
+                </div>
+            </div>
+
+            <div class="sub-section">
+                <h3 class="sub-section-title">📋 സൗദിയിലെ ചെലവുകൾ (Haj 2026 SAR)</h3>
+
+                <div class="faq-box">
+                    <div class="faq-question">സൗദിയിലെ പ്രധാന ചെലവുകൾ ഏതൊക്കെ?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">
+                        <table>
+                            <tr><th>ഇനം</th><th>SAR</th></tr>
+                            <tr><td>മക്ക - ഹോട്ടൽ കാറ്റഗറി</td><td>2,500</td></tr>
+                            <tr><td>മക്ക - നുസുൽ കാറ്റഗറി</td><td>2,250</td></tr>
+                            <tr><td>മദീന (നോർമൽ ഹജ്)</td><td>1,160</td></tr>
+                            <tr><td>മദീന (ഷോർട്ട് ഹജ്)</td><td>600</td></tr>
+                            <tr><td>മഷ്യൈർ ബേസിക് പാക്കേജ്</td><td>2,929.05</td></tr>
+                            <tr><td>വിസ / ഇൻഷുറൻസ്</td><td>600.50</td></tr>
+                            <tr><td>അദാഹി (ഖുർബാനി)</td><td>720</td></tr>
+                            <tr><td>ബസ് ട്രാൻസ്പോർട്ട് (സലാവത്ത്)</td><td>239</td></tr>
+                        </table>
+                        <em>ക്യാമ്പ് ഫീസ് സോൺ അനുസരിച്ച് 312-1249 SAR വരെ. ഈ തുകകൾ Haj 2027-ലേക്ക് മാറാം.</em>
+                    </div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== CANCELLATION ========== -->
+        <section class="category-card hidden" id="cancellation">
+            <h2 class="category-title">റദ്ദാക്കൽ & റീഫണ്ട് (Cancellation)</h2>
+
+            <div class="sub-section">
+                <h3 class="sub-section-title">❌ റദ്ദാക്കൽ നിയമങ്ങൾ</h3>
+
+                <div class="faq-box">
+                    <div class="faq-question">ഏത് കാരണങ്ങളിൽ റദ്ദാക്കൽ അനുവദിക്കും?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner"><strong>മരണം അല്ലെങ്കിൽ ഗുരുതരമായ രോഗം</strong> എന്നിവ മാത്രമാണ് റദ്ദാക്കാൻ അനുവദിക്കുന്ന കാരണങ്ങൾ. മറ്റ് കാരണങ്ങളിൽ പിഴ ഈടാക്കും.</div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">ഖുറയ്ക്ക് ശേഷം റദ്ദാക്കിയാൽ എത്ര പിഴ?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">
+                        <table>
+                            <tr><th>റദ്ദാക്കൽ തീയതി</th><th>പിഴ (₹)</th></tr>
+                            <tr><td>30.09.2026 വരെ</td><td>5,000</td></tr>
+                            <tr><td>01.10.2026 - 15.10.2026</td><td>10,000</td></tr>
+                            <tr><td>16.10.2026 - 31.10.2026</td><td>15,000</td></tr>
+                            <tr><td>01.11.2026 - 15.11.2026</td><td>20,000</td></tr>
+                            <tr><td>16.11.2026 - 30.11.2026</td><td>25,000</td></tr>
+                            <tr><td>01.12.2026 - 15.12.2026</td><td>30,000</td></tr>
+                            <tr><td>16.12.2026 - 31.12.2026</td><td>35,000</td></tr>
+                            <tr><td>01.01.2027 - 15.01.2027</td><td>40,000</td></tr>
+                            <tr><td>16.01.2027 - 31.01.2027</td><td>50,000</td></tr>
+                            <tr style="background:#ffebee;"><td><strong>31.01.2027 ശേഷം</strong></td><td><strong>റീഫണ്ട് ഇല്ല</strong></td></tr>
+                        </table>
+                    </div></div>
+                </div>
+            </div>
+
+            <div class="sub-section">
+                <h3 class="sub-section-title">💝 പ്രത്യേക ഇളവ്</h3>
+
+                <div class="faq-box">
+                    <div class="faq-question">മരണം/ഗുരുതര രോഗം ഉണ്ടായാൽ പ്രത്യേക ഇളവുണ്ടോ?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner"><strong>അതെ</strong>. 10 ദിവസത്തിനകം അറിയിച്ചാൽ <strong>₹2,300 മാത്രം കുറയ്ക്കും</strong> (മരണം, ഇദ്ദത്ത്, ഗുരുതര മെഡിക്കൽ, ഗർഭം, അനുബന്ധ സഹയാത്രികന്റെ മരണം/രോഗം). 10 ദിവസത്തിന് ശേഷം ₹10,000 കുറയ്ക്കും.</div></div>
+                </div>
+            </div>
+
+            <div class="sub-section">
+                <h3 class="sub-section-title">✈️ വിമാന ടിക്കറ്റ്</h3>
+
+                <div class="faq-box">
+                    <div class="faq-question">സൗദിയിൽ മരണം സംഭവിച്ചാൽ വിമാന തുക തിരികെ ലഭിക്കുമോ?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner"><strong>അതെ</strong>, എയർ ചാർട്ടർ ടിക്കറ്റുകൾ കൈമാറ്റം ചെയ്യാൻ കഴിയില്ല, അതിനാൽ റിട്ടേൺ യാത്ര ഉപയോഗിച്ചില്ലെങ്കിലും റീഫണ്ട് ലഭിക്കില്ല. എന്നാൽ സൗദിയിൽ മരണം സംഭവിച്ചാൽ <strong>ഒരു വശത്തേക്കുള്ള വിമാന തുക നോമിനിക്ക് റീഫണ്ട് ചെയ്യും</strong>.</div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">ഫ്ലൈറ്റ് മിസ്സായാൽ എന്ത് ചെയ്യണം?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">സീറ്റ് ലഭ്യതയെയും ഓപ്പറേഷണൽ ഫീസിബിലിറ്റിയെയും ആശ്രയിച്ച് അടുത്ത ഫ്ലൈറ്റിൽ <strong>ഒരു വശത്തേക്കുള്ള ടിക്കറ്റ് ചാർജ് അടച്ച്</strong> യാത്ര ചെയ്യാം.</div></div>
+                </div>
+            </div>
+
+            <div class="sub-section">
+                <h3 class="sub-section-title">📋 റീഫണ്ട് ക്ലെയിം രേഖകൾ</h3>
+
+                <div class="faq-box">
+                    <div class="faq-question">റീഫണ്ട് ക്ലെയിമിനൊപ്പം എന്തൊക്കെ സമർപ്പിക്കണം?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">
+                        <ul>
+                            <li>പേയ്-ഇൻ സ്ലിപ്പുകൾ</li>
+                            <li>മെഡിക്കൽ/മരണ സർട്ടിഫിക്കറ്റ് (ബാധകമെങ്കിൽ)</li>
+                            <li>ക്ലെയിം ലെറ്റർ</li>
+                            <li>ബാങ്ക് പാസ് ബുക്ക്/ക്യാൻസൽ ചെക്ക് പകർപ്പ്</li>
+                        </ul>
+                    </div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== EMBARKATION ========== -->
+        <section class="category-card hidden" id="embarkation">
+            <h2 class="category-title">എംബാർക്കേഷൻ പോയിന്റ് (EP)</h2>
+
+            <div class="sub-section">
+                <h3 class="sub-section-title">🛫 EP തിരഞ്ഞെടുക്കൽ</h3>
+
+                <div class="faq-box">
+                    <div class="faq-question">ഇന്ത്യയിൽ എത്ര EP-കൾ ഉണ്ട്?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">19 വിമാനത്താവളങ്ങൾ എംബാർക്കേഷൻ പോയിന്റുകളായി ഉണ്ട്. ഓരോ അപേക്ഷകരും പ്രാധാന്യക്രമത്തിൽ <strong>2 മുൻഗണനാ ഓപ്ഷനുകൾ</strong> നൽകാം.</div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">EP മാറ്റാൻ അപേക്ഷിക്കാമോ?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner"><strong>ഇല്ല</strong>, അനുവദിച്ചതിന് മുമ്പോ ശേഷമോ EP മാറ്റാനുള്ള അപേക്ഷകൾ സ്വീകരിക്കില്ല.</div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">ഷോർട്ട് ഹജ് പാക്കേജ് ഏത് EP-കളിൽ നിന്ന്?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner"><strong>ഡൽഹി, മുംബൈ, ബെംഗളൂരു, ചെന്നൈ, ഹൈദരാബാദ്, കൊച്ചി, കൊൽക്കത്ത, അഹമ്മദാബാദ്</strong> എന്നീ 8 EP-കളിൽ നിന്ന് മാത്രം.</div></div>
+                </div>
+            </div>
+
+            <div class="sub-section">
+                <h3 class="sub-section-title">📋 EP വിമാന നിരക്ക് (Haj 2026)</h3>
+
+                <div class="faq-box">
+                    <div class="faq-question">EP വിമാന നിരക്ക് എത്രയാണ്?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">
+                        <table>
+                            <tr><th>EP</th><th>വിമാന നിരക്ക് (₹)</th><th>മൊത്തം ചെലവ് (₹)</th></tr>
+                            <tr><td>അഹമ്മദാബാദ്</td><td>99,882</td><td>3,43,200</td></tr>
+                            <tr><td>ബെംഗളൂരു</td><td>1,14,337</td><td>3,57,650</td></tr>
+                            <tr><td>കാലിക്കട്ട്</td><td>1,35,071</td><td>3,78,400</td></tr>
+                            <tr><td>ചെന്നൈ</td><td>1,17,067</td><td>3,60,400</td></tr>
+                            <tr><td>കൊച്ചി</td><td>1,13,458</td><td>3,56,750</td></tr>
+                            <tr><td>ഡൽഹി</td><td>1,13,270</td><td>3,56,600</td></tr>
+                            <tr><td>ഗ്വാളിയാട്ടി</td><td>1,56,538</td><td>3,99,850</td></tr>
+                            <tr><td>ഹൈദരാബാദ്</td><td>1,10,048</td><td>3,53,350</td></tr>
+                            <tr><td>കൊൽക്കത്ത</td><td>1,35,377</td><td>3,78,700</td></tr>
+                            <tr><td>മുംബൈ</td><td>1,06,934</td><td>3,50,250</td></tr>
+                            <tr><td>ശ്രീനഗർ</td><td>1,58,309</td><td>4,01,600</td></tr>
+                            <tr><td>വിജയവാഡ</td><td>1,75,709</td><td>4,19,000</td></tr>
+                        </table>
+                        <em>2027 ലെ യഥാർത്ഥ ചെലവ് വ്യത്യാസപ്പെടാം.</em>
+                    </div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== FLIGHT ========== -->
+        <section class="category-card hidden" id="flight">
+            <h2 class="category-title">വിമാനയാത്ര (Flight Details)</h2>
+
+            <div class="sub-section">
+                <h3 class="sub-section-title">📅 ഫ്ലൈറ്റ് ഷെഡ്യൂൾ</h3>
+
+                <div class="faq-box">
+                    <div class="faq-question">ഹജ്ജ് വിമാന സർവീസ് എപ്പോഴാണ് തുടങ്ങുന്നത്?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">
+                        <strong>ഔട്ട്‌വേഡ് ഫ്ലൈറ്റുകൾ:</strong> 08.04.2027 മുതൽ 09.05.2027 വരെ (താത്കാലികം)<br>
+                        <strong>റിട്ടേൺ ഫ്ലൈറ്റുകൾ:</strong> 21.05.2027 മുതൽ 20.06.2027 വരെ (താത്കാലികം)
+                    </div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">യാത്രാ ദൈർഘ്യം എത്ര ദിവസം?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">
+                        <strong>സാധാരണ ഹജ്:</strong> ഏകദേശം <strong>35-45 ദിവസം</strong><br>
+                        <strong>ഷോർട്ട് ഹജ്:</strong> ഏകദേശം <strong>20 ദിവസം</strong> (പരമാവധി 10,000 പേർക്ക്)
+                    </div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">റിട്ടേൺ ബോർഡിംഗ് പാസ് എപ്പോൾ ലഭിക്കും?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner"><strong>ഔട്ട്‌വേഡ് യാത്രയ്ക്കിടെ തന്നെ</strong> റിട്ടേൺ ബോർഡിംഗ് പാസ് നൽകും.</div></div>
+                </div>
+            </div>
+
+            <div class="sub-section">
+                <h3 class="sub-section-title">⏰ എയർപോർട്ട് റിപ്പോർട്ടിംഗ്</h3>
+
+                <div class="faq-box">
+                    <div class="faq-question">എയർപോർട്ടിൽ എത്ര മണിക്കൂർ മുമ്പ് എത്തണം?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner"><strong>6 മണിക്കൂർ മുമ്പ്</strong> എയർപോർട്ടിൽ റിപ്പോർട്ട് ചെയ്യണം.</div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">City Check-in സൗകര്യം ഉണ്ടോ?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner"><strong>അതെ</strong>, റിട്ടേൺ യാത്രയിൽ എയർലൈൻസ് city check-in സൗകര്യം നൽകും. ലഗേജ് <strong>48 മണിക്കൂർ മുമ്പ്</strong> ശേഖരിക്കും.</div></div>
+                </div>
+            </div>
+
+            <div class="sub-section">
+                <h3 class="sub-section-title">🛩️ ഫ്ലൈറ്റ് അലോട്ട്മെന്റ്</h3>
+
+                <div class="faq-box">
+                    <div class="faq-question">ഫ്ലൈറ്റ് അലോട്ട്മെന്റ് എങ്ങനെ?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner"><strong>HCoI ഫ്ലൈറ്റ് നിശ്ചയിക്കും</strong>, സ്വയം ബുക്ക് ചെയ്തതിന് ശേഷമോ അലോട്ട്മെന്റിന് ശേഷമോ യാത്രാ തീയതി/ഫ്ലൈറ്റ് മാറ്റാനുള്ള അപേക്ഷ അനുവദിക്കില്ല.</div></div>
+                </div>
+            </div>
+
+            <div class="sub-section">
+                <h3 class="sub-section-title">🤲 വിമാനത്തിലെ നിർദ്ദേശങ്ങൾ</h3>
+
+                <div class="faq-box">
+                    <div class="faq-question">വിമാനത്തിൽ എന്തൊക്കെ ശ്രദ്ധിക്കണം?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">
+                        <ul>
+                            <li>സീറ്റ് ബെൽറ്റ് ധരിക്കുക</li>
+                            <li>സുരക്ഷാ നിർദ്ദേശങ്ങൾ പാലിക്കുക</li>
+                            <li>ഐലിൽ നമസ്‌ക്കാരം നിർവ്വഹിക്കരുത് (<strong>സീറ്റിൽ ഇരുന്ന് അനുവദിക്കും</strong>)</li>
+                            <li>വുദു ചെയ്യുമ്പോൾ വെള്ളം തറയിൽ വീഴാതിരിക്കാൻ ശ്രദ്ധിക്കുക</li>
+                            <li>ഒരിടത്ത് തിങ്ങി നിൽക്കരുത്</li>
+                        </ul>
+                    </div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== ACCOMMODATION ========== -->
+        <section class="category-card hidden" id="accommodation">
+            <h2 class="category-title">താമസസൗകര്യങ്ങൾ (Accommodation)</h2>
+
+            <div class="sub-section">
+                <h3 class="sub-section-title">🕋 മക്ക</h3>
+
+                <div class="faq-box">
+                    <div class="faq-question">മക്കയിൽ ഒരു ഹാജിക്ക് എത്ര സ്ഥലം ലഭിക്കും?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">സൗദി നിയമം അനുസരിച്ച് ഓരോ ഹാജിക്കും <strong>4 ചതുരശ്ര മീറ്റർ</strong> സ്ഥലം ഉറപ്പാക്കണം.</div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">സ്ത്രീകൾക്കും പുരുഷന്മാർക്കും ഒരേ മുറിയാണോ?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner"><strong>ഇല്ല</strong>, സൗദി നിയമം അനുസരിച്ച് സ്ത്രീകളും പുരുഷന്മാരും <strong>പ്രത്യേകം മുറികളിൽ</strong> ആയിരിക്കും. ഒരേ കെട്ടിടത്തിൽ അടുത്ത മുറികളിൽ. പുരുഷന്മാർക്ക് സ്ത്രീകളുടെ മുറികളിൽ പ്രവേശനമില്ല.</div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">മക്കയിലെ താമസ സൗകര്യങ്ങൾ എന്തൊക്കെ?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">
+                        12 തീർത്ഥാടകർക്ക് കുറഞ്ഞത് 1 ബാത്ത്‌റൂം, ലിഫ്റ്റുകൾ, എ.സി, വാട്ടർ ഡിസ്പെൻസർ (ഓരോ നിലയിലും), Wi-Fi, മെറ്റൽ കട്ടിൽ/കോട്ട്, മെത്ത, തലയണ.
+                    </div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">ഹറമിലേക്ക് ബസ് സൗകര്യം ഉണ്ടോ?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner"><strong>അതെ</strong>, <strong>റൗണ്ട്-ദ-ക്ലോക്ക് ബസ് സേവനം (സലാവാത്ത്)</strong> ഉണ്ട്. സൗദി അധികൃതർ സമയവും റൂട്ടും നിർണ്ണയിക്കും.</div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">റുബാത്ത് താമസം ലഭിക്കുമോ?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner"><strong>അർഹതപ്പെട്ടവർക്ക്</strong> KSA നിയമങ്ങൾക്ക് വിധേയമായി റുബാത്ത് താമസം ലഭിക്കും.</div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">താമസം മാറ്റാൻ അപേക്ഷിക്കാമോ?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner"><strong>ഇല്ല</strong>, താമസം മുഴുവൻ തീർത്ഥാടകരുടെ എണ്ണം അനുസരിച്ചാണ് വാടകയ്ക്ക് എടുക്കുന്നത്, അതിനാൽ മാറ്റൽ അനുവദിക്കില്ല.</div></div>
+                </div>
+            </div>
+
+            <div class="sub-section">
+                <h3 class="sub-section-title">⛺ മിനാ - അറഫ - മുസ്ദലിഫ</h3>
+
+                <div class="faq-box">
+                    <div class="faq-question">മിനയിലെ താമസം എങ്ങനെയാണ്?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">മിന ഒരു താഴ്വരയാണ്, 5-6 ദിവസം മറ്റുള്ളവരുമായി <strong>വലിയ ടെന്റുകൾ പങ്കിടണം</strong>. ഓരോ ഹാജിക്കും <strong>0.98 ചതുരശ്ര മീറ്റർ</strong> സ്ഥലം. <strong>കട്ടിൽ ലഭിക്കില്ല</strong>.</div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">അറഫയിൽ എ.സി സൗകര്യം ഉണ്ടോ?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">അറഫയിൽ മെത്ത ലഭിക്കും. എ.സി സാധാരണ ഉണ്ടാകുമെങ്കിലും കടുത്ത ചൂടും തിരക്കും കാരണം പ്രകടനം മോശമായിരിക്കാം.</div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">മിനയിൽ നിന്ന് അറഫയിലേക്ക് എങ്ങനെ യാത്ര ചെയ്യും?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">ട്രെയിൻ റൂട്ടിലെ ടെന്റുകൾക്ക് <strong>മെട്രോ ട്രെയിൻ ടിക്കറ്റ്</strong> നൽകും. മറ്റുള്ളവർക്ക് <strong>ബസ് സൗകര്യം</strong>.</div></div>
+                </div>
+            </div>
+
+            <div class="sub-section">
+                <h3 class="sub-section-title">🕌 മദീന</h3>
+
+                <div class="faq-box">
+                    <div class="faq-question">മദീനയിലെ താമസം എവിടെ?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner"><strong>ഹറമിന് അടുത്തുള്ള മർക്കസിയ്യ ഏരിയയിൽ</strong> മുൻഗണന. മുറി അലോട്ട്മെന്റ് <strong>എത്തിച്ചേരുമ്പോൾ "ON THE SPOT"</strong> അനുസരിച്ച്.</div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">ഷോർട്ട് ഹജ്ജിൽ മദീന താമസം എത്ര ദിവസം?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">ഷോർട്ട് ഹജ് പാക്കേജിൽ മദീന താമസം <strong>2 മുതൽ 3 ദിവസം</strong> മാത്രം.</div></div>
+                </div>
+            </div>
+
+            <div class="sub-section">
+                <h3 class="sub-section-title">📱 സിം കാർഡും സ്മാർട്ട്ഫോണും</h3>
+
+                <div class="faq-box">
+                    <div class="faq-question">സിം കാർഡ് ഹജ്ജ് കമ്മിറ്റി നൽകുമോ?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner"><strong>ഇല്ല</strong>, ഹാജിമാർ സ്വന്തമായി സിം എടുക്കണം.</div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">സ്മാർട്ട്ഫോൺ നിർബന്ധമാണോ?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner"><strong>അതെ</strong>, കവർ ഹെഡിന് കുറഞ്ഞത് <strong>2GB/ദിവസം ഡാറ്റ</strong> ഉള്ള Android/iPhone സ്മാർട്ട്ഫോൺ നിർബന്ധം.</div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== BAGGAGE ========== -->
+        <section class="category-card hidden" id="baggage">
+            <h2 class="category-title">ലഗേജ് (Baggage)</h2>
+
+            <div class="sub-section">
+                <h3 class="sub-section-title">🧳 ലഗേജ് അളവുകൾ</h3>
+
+                <div class="faq-box">
+                    <div class="faq-question">ചെക്ക്-ഇൻ ലഗേജ് എത്ര?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">
+                        <ul>
+                            <li><strong>എണ്ണം:</strong> 2 സ്യൂട്ട്കേസുകൾ</li>
+                            <li><strong>ഭാരം:</strong> ഓരോന്നിനും 20 കിലോ വരെ</li>
+                            <li><strong>പരമാവധി അളവ്:</strong> 75 cm × 55 cm × 28 cm</li>
+                        </ul>
+                        ഇതിന് പുറമേ ഒരു <strong>ഹാൻഡ്/ക്യാബിൻ ബാഗ്</strong> (7 കിലോ വരെ, 55×40×23 cm) അനുവദിക്കും.
+                    </div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">അധിക ലഗേജ് കൊണ്ടുപോകാമോ?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner"><strong>ഇല്ല</strong>, നിർദ്ദേശിച്ച അളവിലും ഭാരത്തിലും അല്ലാത്ത ലഗേജ് <strong>എയർലൈൻ സ്വീകരിക്കില്ല</strong>.</div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">ലഗേജിൽ എന്തൊക്കെ രേഖപ്പെടുത്തണം?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner"><strong>കവർ നമ്പർ, പേര്, കോൺടാക്ട് നമ്പർ, വിലാസം, ഫ്ലൈറ്റ് നമ്പർ, EP</strong> ബോൾഡ് മാർക്കർ പേന ഉപയോഗിച്ച് എഴുതണം.</div></div>
+                </div>
+            </div>
+
+            <div class="sub-section">
+                <h3 class="sub-section-title">💧 സംസം വെള്ളം</h3>
+
+                <div class="faq-box">
+                    <div class="faq-question">സംസം വെള്ളം ലഗേജിൽ കൊണ്ടുപോകാമോ?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner"><strong>ഇല്ല</strong>, തിരികെ വരുമ്പോൾ സംസം ക്യാൻ അല്ലെങ്കിൽ ബോട്ടിൽ ലഗേജിൽ കൊണ്ടുപോകരുത്. ഇന്ത്യയിൽ ഇറങ്ങുമ്പോൾ എല്ലാ ഹാജിമാർക്കും <strong>5 ലിറ്റർ സംസം ക്യാൻ സൗജന്യമായി ലഭിക്കും</strong>.</div></div>
+                </div>
+            </div>
+
+            <div class="sub-section">
+                <h3 class="sub-section-title">🔍 നഷ്ടപ്പെട്ട ബാഗേജ്</h3>
+
+                <div class="faq-box">
+                    <div class="faq-question">ലഗേജ് നഷ്ടപ്പെട്ടാൽ എന്ത് ചെയ്യണം?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">
+                        <ol>
+                            <li>ബാഗേജ് ഏരിയയ്ക്ക് സമീപമുള്ള <strong>എയർലൈനിന്റെ ലോസ്റ്റ് ബാഗേജ് ഡെസ്കിൽ</strong> സമീപിക്കുക</li>
+                            <li>എയർലൈൻ നൽകിയ ബാഗേജ് ടാഗ് ഹാജരാക്കുക</li>
+                            <li><strong>PIR (Property Irregularity Report)</strong> ഫയൽ ചെയ്യുക, ഒരു കോപ്പി സൂക്ഷിക്കുക</li>
+                            <li>നഷ്ടപരിഹാരത്തിനായി എയർലൈനിനെ നേരിട്ട് ബന്ധപ്പെടുക</li>
+                        </ol>
+                    </div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">നഷ്ട ബാഗേജ് ക്ലെയിമിന്റെ അവസാന തീയതി എപ്പോഴാണ്?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner"><strong>31.08.2027</strong> ആണ് നഷ്ട ബാഗേജ് ക്ലെയിം ഫയൽ ചെയ്യാനുള്ള അവസാന തീയതി.</div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== HEALTH ========== -->
+        <section class="category-card hidden" id="health">
+            <h2 class="category-title">ആരോഗ്യം, വാക്സിൻ, ഖുർബാനി (Health)</h2>
+
+            <div class="sub-section">
+                <h3 class="sub-section-title">🩺 മെഡിക്കൽ സ്ക്രീനിംഗ്</h3>
+
+                <div class="faq-box">
+                    <div class="faq-question">മെഡിക്കൽ സ്ക്രീനിംഗ് എത്ര ഘട്ടങ്ങളിലാണ്?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner"><strong>രണ്ട് ഘട്ടങ്ങളിൽ</strong>:
+                        <ol>
+                            <li>താത്കാലിക തിരഞ്ഞെടുപ്പിന് ശേഷം</li>
+                            <li>യാത്രയ്ക്ക് മുമ്പുള്ള അന്തിമ ഘട്ടം</li>
+                        </ol>
+                        60 വയസ്സിന് മുകളിലുള്ള എല്ലാ തീർത്ഥാടകർക്കും MoHFW നിർദ്ദേശിക്കുന്ന പ്രത്യേക സ്ക്രീനിംഗ് ഉണ്ടായിരിക്കും.
+                    </div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">ആരോഗ്യ സർട്ടിഫിക്കറ്റ് (HAT Card) എവിടെ നിന്ന് ലഭിക്കും?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner"><strong>SHC/UT Haj Committee</strong>-ൽ നിന്ന് HAT Card ലഭിക്കും. ഡിജിറ്റൽ ഹെൽത്ത് സർട്ടിഫിക്കറ്റ് MoHFW സഹകരണത്തോടെ നൽകും.</div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">വാക്സിനേഷൻ നിർബന്ധമാണോ?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner"><strong>അതെ</strong>, തിരഞ്ഞെടുക്കപ്പെട്ട എല്ലാ തീർത്ഥാടകരും KSA-യും MoHFW-യും ആവശ്യപ്പെടുന്ന വാക്സിനുകൾ എടുത്തിരിക്കണം.</div></div>
+                </div>
+            </div>
+
+            <div class="sub-section">
+                <h3 class="sub-section-title">🐑 ഖുർബാനി / അദാഹി</h3>
+
+                <div class="faq-box">
+                    <div class="faq-question">ഖുർബാനി (Adahi) എങ്ങനെ നടത്തണം?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">Adahi <strong>KSA അംഗീകരിച്ച സ്ഥാപനങ്ങൾ വഴി മാത്രം</strong>. 10-ാം ദിവസം അസർ നമസ്‌ക്കാരത്തിന് മുമ്പ് ഖുർബാനി പൂർത്തിയാകും.</div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">ഖുർബാനി തുക ഹജ്ജ് കമ്മിറ്റി വഴി അടക്കാമോ?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner"><strong>അതെ</strong>, HAF സമർപ്പിക്കുമ്പോൾ ഈ ഓപ്ഷൻ തിരഞ്ഞെടുക്കാം. ഒരു കവറിലെ <strong>എല്ലാ</strong> തീർത്ഥാടകരും ഒരുമിച്ച് ഓപ്ഷൻ തിരഞ്ഞെടുക്കണം.</div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== RULES ========== -->
+        <section class="category-card hidden" id="rules">
+            <h2 class="category-title">നിയമങ്ങളും നിരോധനങ്ങളും (Rules)</h2>
+
+            <div class="sub-section">
+                <h3 class="sub-section-title">⚖️ ഹജ്ജ് കമ്മിറ്റി നിയമം</h3>
+
+                <div class="faq-box">
+                    <div class="faq-question">ഹജ്ജ് കമ്മിറ്റിക്ക് കോടതി കേസ് ചെയ്യാമോ?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner"><strong>ഇല്ല</strong>. സുപ്രീം കോടതിയുടെ 16 ഏപ്രിൽ 2013 വിധി പ്രകാരം ഹജ്ജ് പ്രക്രിയയിൽ കോടതികളും അധികൃതരും ഇടപെടാൻ <strong>വിലക്കുണ്ട്</strong>. എല്ലാ തർക്കങ്ങളും <strong>ഗ്രേറ്റർ മുംബൈ കോടതികളുടെ അധികാരപരിധിയിൽ</strong> മാത്രം.</div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">HCoI ഉപഭോക്തൃ സംരക്ഷണ നിയമത്തിന് കീഴിൽ വരുമോ?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner"><strong>ഇല്ല</strong>, HCoI ഒരു ലാഭേച്ഛയില്ലാത്ത പൊതു സേവന സ്ഥാപനമായതിനാൽ Consumer Protection Act 2019-ന്റെ പരിധിയിൽ വരില്ല.</div></div>
+                </div>
+            </div>
+
+            <div class="sub-section">
+                <h3 class="sub-section-title">🚫 നിരോധിത വസ്തുക്കൾ</h3>
+
+                <div class="faq-box">
+                    <div class="faq-question">സൗദിയിൽ കൊണ്ടുപോകാൻ പാടില്ലാത്ത വസ്തുക്കൾ ഏതൊക്കെ?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">
+                        <strong>🔥 കത്തിക്കുന്ന വസ്തുക്കൾ:</strong> കെറോസിൻ, പെട്രോൾ, സ്റ്റൗ<br>
+                        <strong>💊 നിരോധിത മരുന്നുകൾ:</strong> ഖാസ്-ഖാസ്, വയാഗ്ര ടാബ്‌ലെറ്റുകൾ, ലൈംഗിക എണ്ണകളും ക്രീമുകളും, സിന്തറ്റിക് കപ്പോർ, സിസ്റ്റോൺ, ഖമീറ, ഗുട്ക, ഖൈനി, ഗുൽ, പെപ്പർമിന്റ്, മയക്കുമരുന്ന്<br>
+                        <strong>📜 രാഷ്ട്രീയ/അശ്ലീല സാമഗ്രികൾ</strong> നിരോധിച്ചിരിക്കുന്നു.
+                    </div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">ഭക്ഷണ സാധനങ്ങൾ കൊണ്ടുപോകാമോ?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner"><strong>ഇല്ല</strong>, ഏതെങ്കിലും ഭക്ഷണ സാധനങ്ങൾ (എണ്ണ, നെയ്യ്, അച്ചാർ, മീൻ, മധുരപലഹാരങ്ങൾ, പച്ചക്കറികൾ, പഴങ്ങൾ) കൊണ്ടുപോകുന്നത് <strong>നിരോധിച്ചിരിക്കുന്നു</strong>. മക്ക/മദീനയിലെ താമസ കെട്ടിടങ്ങളിൽ <strong>പാചകം നിരോധിച്ചിരിക്കുന്നു</strong>.</div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">മിനയിലേക്ക് എന്തൊക്കെ കൊണ്ടുപോകരുത്?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">ടിക്കറ്റുകൾ/യാത്രാ രേഖകൾ, അധിക പണം, ആഭരണങ്ങൾ, മറ്റ് വിലപിടിപ്പുള്ള വസ്തുക്കൾ മിനയിലേക്ക് കൊണ്ടുപോകരുത്. കച്ചവട അളവിൽ ചരക്കുകൾ <strong>കർശന നിരോധനം</strong>.</div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">സൗദിയിൽ കച്ചവടം ചെയ്യാമോ?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner"><strong>ഇല്ല</strong>, തീർത്ഥാടകർക്ക് കച്ചവട പ്രവർത്തനം സൗദി സർക്കാർ അനുവദിക്കുന്നില്ല.</div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== CONTACT ========== -->
+        <section class="category-card hidden" id="contact">
+            <h2 class="category-title">ബന്ധപ്പെടാനുള്ള വിവരങ്ങൾ (Contact)</h2>
+
+            <div class="sub-section">
+                <h3 class="sub-section-title">📞 സോൺ കോൺടാക്ട്</h3>
+
+                <div class="faq-box">
+                    <div class="faq-question">സോൺ-വൈസ് കോൺടാക്ട് വിവരങ്ങൾ എന്തൊക്കെ?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">
+                        <table>
+                            <tr><th>സോൺ</th><th>സംസ്ഥാനങ്ങൾ/UT</th><th>ഫോൺ</th></tr>
+                            <tr><td>I</td><td>ഡൽഹി, ചണ്ഡീഗഢ്, ഹരിയാന, രാജസ്ഥാൻ, പഞ്ചാബ്, HP, J&amp;K, ലഡാക്ക്</td><td>+91-22-22717140</td></tr>
+                            <tr><td>II</td><td>ബിഹാർ, ഝാർഖണ്ഡ്, UP, ഉത്തരാഖണ്ഡ്</td><td>+91-22-22717108</td></tr>
+                            <tr><td>III</td><td>ആന്ധ്രപ്രദേശ്, MP, ഒഡീഷ, ഛത്തീസ്ഗഢ്, തെലങ്കാന</td><td>+91-22-22717114</td></tr>
+                            <tr><td>IV</td><td>അസം, മണിപ്പൂർ, ത്രിപുര, പശ്ചിമ ബംഗാൾ</td><td>+91-22-22717116</td></tr>
+                            <tr><td>V</td><td>മഹാരാഷ്ട്ര, ഗുജറാത്ത്, ഗോവ</td><td>+91-22-22717109</td></tr>
+                            <tr><td>VI</td><td>കേരളം, കർണ്ണാടക, തമിഴ്‌നാട്</td><td>+91-22-22717117</td></tr>
+                        </table>
+                    </div></div>
+                </div>
+
+                <div class="faq-box">
+                    <div class="faq-question">മറ്റ് പ്രധാന കോൺടാക്ട് നമ്പറുകൾ ഏതൊക്കെ?</div>
+                    <div class="faq-answer"><div class="faq-answer-inner">
+                        <strong>📞 Haj Information Centre:</strong> +91-22-22107070 (<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="0c6f63617c6f69606022646f654c6b637a226562">[email&#160;protected]</a>)<br>
+                        <strong>📞 Haj House Section:</strong> +91-22-22717113 (<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="3e565f5456514b4d5b10565d577e595148105750">[email&#160;protected]</a>)<br>
+                        <strong>📧 CEO Email:</strong> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="37545258195f565d54585a5a5e4343525277595e54195e59">[email&#160;protected]</a><br>
+                        <strong>📠 Fax:</strong> 022-22630461<br>
+                        <strong>📍 ആസ്ഥാനം:</strong> Haj Committee of India, 7-A, MRA Marg, Mumbai – 400001
+                    </div></div>
+                </div>
+            </div>
+        </section>
 
-
-        <details>
-            <summary>അപേക്ഷ സമർപ്പിക്കേണ്ട വെബ്സൈറ്റ് ഏതാണ്?</summary>
-            <div class="answer">www.hajcommittee.gov.in എന്ന വെബ്സൈറ്റിലൂടെയാണ് അപേക്ഷ നൽകേണ്ടത്.</div>
-        </details>
-
-
-        <details>
-            <summary>അപേക്ഷയ്ക്ക് ഉപയോഗിക്കാവുന്ന മൊബൈൽ ആപ്പ് ഏതാണ്?</summary>
-            <div class="answer">ഹജ്ജ് സുവിധ ആപ്പ് 2.0 (Haj Suvidha App) ഉപയോഗിക്കാവുന്നതാണ്.</div>
-        </details>
-
-
-        <details>
-            <summary>ഹജ്ജ് കമ്മിറ്റി വഴി ഒരാൾക്ക് എത്ര തവണ ഹജ്ജ് ചെയ്യാം?</summary>
-            <div class="answer">ജീവിതത്തിൽ ഒരിക്കൽ മാത്രം.</div>
-        </details>
-
-
-        <details>
-            <summary>സൗദി അറേബ്യയിൽ എത്തുമ്പോൾ ഹാജിമാർ നിർബന്ധമായും കരുതേണ്ട കാർഡ് ഏതാണ്?</summary>
-            <div class="answer">നുസുക് കാർഡ് (Nusuk Card) നിർബന്ധമാണ്.</div>
-        </details>
-
-
-        <details>
-            <summary>സ്വകാര്യ ഏജൻസികളെ ഹജ്ജ് കമ്മിറ്റി ചുമതലപ്പെടുത്തിയിട്ടുണ്ടോ?</summary>
-            <div class="answer">ഇല്ല, ഹജ്ജ് കമ്മിറ്റി ഒരു ഏജൻസിയെയും ചുമതലപ്പെടുത്തിയിട്ടില്ല.</div>
-        </details>
-
-
-        <details>
-            <summary>സൗദിയിൽ ഹാജിമാരുടെ കാര്യങ്ങൾ നോക്കുന്നത് ആരാണ്?</summary>
-            <div class="answer">ജിദ്ദയിലെ ഇന്ത്യൻ കോൺസുലേറ്റ് ജനറൽ (CGI).</div>
-        </details>
-
-
-        <details>
-            <summary>വിമാനയാത്രാ സൗകര്യങ്ങൾ ഒരുക്കുന്നത് ഏത് മന്ത്രാലയമാണ്?</summary>
-            <div class="answer">വ്യോമയാന മന്ത്രാലയം (MoCA).</div>
-        </details>
-
-
-        <details>
-            <summary>മെഡിക്കൽ സഹായങ്ങൾ നൽകുന്നത് ആരാണ്?</summary>
-            <div class="answer">ആരോഗ്യ കുടുംബക്ഷേമ മന്ത്രാലയം.</div>
-        </details>
-
-
-        <details>
-            <summary>ഷിയാ വിഭാഗക്കാർക്ക് തിരഞ്ഞെടുക്കാവുന്ന മീകാത്ത് ഏതാണ്?</summary>
-            <div class="answer">ജോഹ്ഫ (JOHFA).</div>
-        </details>
-
-
-        <details>
-            <summary>പാസ്സ്‌പോർട്ടിന് എത്ര കാലം കാലാവധി ഉണ്ടായിരിക്കണം?</summary>
-            <div class="answer">31.12.2027 വരെ കാലാവധി ഉണ്ടായിരിക്കണം.</div>
-        </details>
-
-
-        <details>
-            <summary>അപേക്ഷാ ഫീസ് (Processing Fee) എത്രയാണ്?</summary>
-            <div class="answer">300 രൂപയാണ് ഫീസ്, ഇത് തിരികെ ലഭിക്കില്ല.</div>
-        </details>
-
-
-        <details>
-            <summary>ഫോട്ടോയുടെ പശ്ചാത്തലം ഏത് നിറമായിരിക്കണം?</summary>
-            <div class="answer">വെള്ള പശ്ചാത്തലമുള്ള പാസ്സ്‌പോർട്ട് സൈസ് ഫോട്ടോ ആയിരിക്കണം.</div>
-        </details>
-
-
-        <details>
-            <summary>വിലാസം തെളിയിക്കാൻ പാസ്സ്‌പോർട്ട് ഉപയോഗിക്കാമോ?</summary>
-            <div class="answer">അതെ, ഉപയോഗിക്കാം.</div>
-        </details>
-
-
-        <details>
-            <summary>കവർ (Cover) എന്നാൽ എന്താണ്?</summary>
-            <div class="answer">ഒരുമിച്ച് യാത്ര ചെയ്യുന്ന കുടുംബാംഗങ്ങളുടെ ഗ്രൂപ്പാണ് കവർ.</div>
-        </details>
-
-
-        <details>
-            <summary>ജനറൽ കാറ്റഗറി കവറിൽ പരമാവധി എത്ര പേർക്ക് അപേക്ഷിക്കാം?</summary>
-            <div class="answer">പരമാവധി 5 പേർക്ക്.</div>
-        </details>
-
-
-        <details>
-            <summary>കവറിൽ കുടുംബാംഗങ്ങൾ അല്ലാത്തവരെ ഉൾപ്പെടുത്താമോ?</summary>
-            <div class="answer">പാടില്ല, അടുത്ത ബന്ധുക്കൾ മാത്രം.</div>
-        </details>
-
-
-        <details>
-            <summary>കവർ ഹെഡ് (Cover Head) ആരാണ്?</summary>
-            <div class="answer">ഗ്രൂപ്പിന്റെ മുഴുവൻ സാമ്പത്തിക-യാത്രാ ഉത്തരവാദിത്തവും വഹിക്കുന്ന പ്രധാന വ്യക്തി.</div>
-        </details>
-
-
-        <details>
-            <summary>കവർ നമ്പർ എങ്ങനെയാണ് ലഭിക്കുക?</summary>
-            <div class="answer">SMS വഴിയും ഹജ്ജ് കമ്മിറ്റി വെബ്സൈറ്റിലും ലഭിക്കും.</div>
-        </details>
-
-
-        <details>
-            <summary>എന്തിനാണ് നോമിനിയെ വെക്കുന്നത്?</summary>
-            <div class="answer">അടിയന്തര സാഹചര്യങ്ങളിലും റീഫണ്ട് ആവശ്യങ്ങൾക്കും ബന്ധപ്പെടാൻ.</div>
-        </details>
-
-
-        <details>
-            <summary>ആധാർ കാർഡ് നിർബന്ധമാണോ?</summary>
-            <div class="answer">നിർബന്ധമില്ല, എന്നാൽ അപേക്ഷയിൽ ചേർക്കുന്നത് നല്ലതാണ്.</div>
-        </details>
-
-
-        <details>
-            <summary>അഡ്വാൻസ് തുകയോടൊപ്പം നൽകുന്ന പ്രോസസ്സിംഗ് ഫീസ് തിരികെ ലഭിക്കുമോ?</summary>
-            <div class="answer">ഇല്ല, 300 രൂപ നോൺ-റീഫണ്ടബിൾ ആണ്.</div>
-        </details>
-
-
-        <details>
-            <summary>ഹജ്ജ് കമ്മിറ്റി ഉപഭോക്തൃ സംരക്ഷണ നിയമത്തിന്റെ (Consumer Protection Act) പരിധിയിൽ വരുമോ?</summary>
-            <div class="answer">ഇല്ല, വരില്ല.</div>
-        </details>
-
-
-        <details>
-            <summary>കോടതികൾക്ക് ഹജ്ജ് നടപടികളിൽ ഇടപെടാൻ കഴിയുമോ?</summary>
-            <div class="answer">ഇല്ല, 2013-ലെ സുപ്രീം കോടതി വിധി പ്രകാരം ഇതിന് വിലക്കുണ്ട്.</div>
-        </details>
-
-</div>
-<div class="category-card">
-<h2 class="category-title">യോഗ്യതകളും മാനദണ്ഡങ്ങളും (Eligibility & Criteria)</h2>
-
-        <details>
-            <summary>മുൻപ് ഹജ്ജ് ചെയ്തവർക്ക് വീണ്ടും അപേക്ഷിക്കാമോ?</summary>
-            <div class="answer">ഇല്ല, എന്നാൽ 65 വയസ്സിന് മുകളിലുള്ളവരുടെ സഹായിയായി അപേക്ഷിക്കാം.</div>
-        </details>
-
-
-        <details>
-            <summary>തെറ്റായ വിവരങ്ങൾ നൽകിയാൽ എന്ത് സംഭവിക്കും?</summary>
-            <div class="answer">അപേക്ഷ റദ്ദാക്കുകയും അടച്ച പണം കണ്ടുകെട്ടുകയും ചെയ്യും.</div>
-        </details>
-
-
-        <details>
-            <summary>ഡയാലിസിസ് ആവശ്യമുള്ളവർക്ക് ഹജ്ജിന് പോകാൻ സാധിക്കുമോ?</summary>
-            <div class="answer">ഇല്ല, അപേക്ഷിക്കാൻ അർഹതയില്ല.</div>
-        </details>
-
-
-        <details>
-            <summary>ഗുരുതരമായ ഹൃദ്രോഗമുള്ളവർക്ക് അപേക്ഷിക്കാമോ?</summary>
-            <div class="answer">ഇല്ല, പൂർണ്ണ ആരോഗ്യമുള്ളവർക്ക് മാത്രമേ അർഹതയുള്ളൂ.</div>
-        </details>
-
-
-        <details>
-            <summary>ഓക്സിജൻ സപ്പോർട്ട് ആവശ്യമുള്ള ശ്വാസകോശ രോഗികൾക്ക് അപേക്ഷിക്കാമോ?</summary>
-            <div class="answer">ഇല്ല, അർഹതയില്ല.</div>
-        </details>
-
-
-        <details>
-            <summary>ഓർമ്മക്കുറവുള്ള (Dementia) പ്രായമായവർക്ക് അപേക്ഷിക്കാമോ?</summary>
-            <div class="answer">ഇല്ല.</div>
-        </details>
-
-
-        <details>
-            <summary>ഗർഭിണികൾക്ക് ഹജ്ജിന് പോകാമോ?</summary>
-            <div class="answer">അവസാന 3 മാസത്തിലുള്ളവർക്കും ഹൈ-റിസ്ക് ഉള്ളവർക്കും പാടില്ല.</div>
-        </details>
-
-
-        <details>
-            <summary>കാൻസർ ചികിത്സയിൽ (Chemotherapy) ഉള്ളവർക്ക് അപേക്ഷിക്കാമോ?</summary>
-            <div class="answer">ഇല്ല.</div>
-        </details>
-
-
-        <details>
-            <summary>15 വയസ്സിന് താഴെയുള്ള കുട്ടികൾക്ക് അപേക്ഷിക്കാമോ?</summary>
-            <div class="answer">സൗദി നിയമപ്രകാരം സാധിക്കില്ല.</div>
-        </details>
-
-
-        <details>
-            <summary>18 വയസ്സിന് താഴെയുള്ളവർക്ക് അപേക്ഷിക്കാമോ?</summary>
-            <div class="answer">രക്ഷിതാക്കളുടെ സമ്മതമുണ്ടെങ്കിൽ മാത്രം അപേക്ഷിക്കാം.</div>
-        </details>
-
-
-        <details>
-            <summary>യാത്രാവിലക്കുള്ളവർക്ക് അപേക്ഷിക്കാമോ?</summary>
-            <div class="answer">കോടതി വിലക്കുള്ളവർക്ക് അപേക്ഷിക്കാൻ കഴിയില്ല.</div>
-        </details>
-
-
-        <details>
-            <summary>LWM കാറ്റഗറി എന്നാൽ എന്ത്?</summary>
-            <div class="answer">മഹ്റം (പുരുഷ സഹായി) ഇല്ലാതെ യാത്ര ചെയ്യുന്ന സ്ത്രീകൾ (Ladies Without Mehram).</div>
-        </details>
-
-
-        <details>
-            <summary>LWM ഗ്രൂപ്പിൽ പരമാവധി എത്ര പേർക്ക് അപേക്ഷിക്കാം?</summary>
-            <div class="answer">പരമാവധി 5 പേർക്ക്.</div>
-        </details>
-
-
-        <details>
-            <summary>LWM കാറ്റഗറിയിൽ അപേക്ഷിക്കാൻ ചുരുങ്ങിയ പ്രായം എത്ര?</summary>
-            <div class="answer">45 വയസ്സ്.</div>
-        </details>
-
-
-        <details>
-            <summary>65 വയസ്സിന് മുകളിലുള്ളവർക്ക് ഒറ്റയ്ക്ക് അപേക്ഷിക്കാമോ?</summary>
-            <div class="answer">ഇല്ല, ഒരു സഹായി നിർബന്ധമാണ്.</div>
-        </details>
-
-
-        <details>
-            <summary>65+ ഗ്രൂപ്പിൽ പരമാവധി എത്ര പേർക്ക് അപേക്ഷിക്കാം?</summary>
-            <div class="answer">4 പേർക്ക് (2 തീർത്ഥാടകരും 2 സഹായികളും).</div>
-        </details>
-
-
-        <details>
-            <summary>65+ കാറ്റഗറിയിൽ സഹായിയുടെ പ്രായം എത്രയായിരിക്കണം?</summary>
-            <div class="answer">18 നും 65 നും ഇടയിൽ.</div>
-        </details>
-
-
-        <details>
-            <summary>65 വയസ്സിന് മുകളിലുള്ള LWM സ്ത്രീയുടെ സഹായി ആരായിരിക്കണം?</summary>
-            <div class="answer">45 നും 60 നും ഇടയിലുള്ള സ്ത്രീ ആയിരിക്കണം.</div>
-        </details>
-
-
-        <details>
-            <summary>ഭർത്താവിനും ഭാര്യക്കും 65 വയസ്സിന് മുകളിലാണെങ്കിൽ എത്ര സഹായികൾ വേണം?</summary>
-            <div class="answer">രണ്ട് സഹായികൾ വേണം.</div>
-        </details>
-
-
-        <details>
-            <summary>സഹായികൾക്ക് തീർത്ഥാടകനുമായുള്ള ബന്ധം എന്തായിരിക്കണം?</summary>
-            <div class="answer">അടുത്ത രക്തബന്ധം ഉണ്ടായിരിക്കണം.</div>
-        </details>
-
-
-        <details>
-            <summary>ദിവ്യാംഗരായവർക്ക് (Divyangjan) ആർക്കൊപ്പം യാത്ര ചെയ്യാം?</summary>
-            <div class="answer">18-60 വയസ്സുള്ള രക്തബന്ധമുള്ള അല്ലെങ്കിൽ പങ്കാളിയായ സഹായിക്കൊപ്പം.</div>
-        </details>
-
-</div>
-<div class="category-card">
-<h2 class="category-title">സാമ്പത്തികം, പേയ്‌മെൻ്റ്, റദ്ദാക്കൽ (Finance & Cancellation)</h2>
-
-        <details>
-            <summary>ഹജ്ജ് ചെലവ് അന്തിമമായി തീരുമാനിക്കുന്നത് എപ്പോഴാണ്?</summary>
-            <div class="answer">ഇന്ത്യയിലെയും സൗദിയിലെയും സർവീസ് കരാറുകൾ പൂർത്തിയായ ശേഷം.</div>
-        </details>
-
-
-        <details>
-            <summary>ഹജ്ജ് കമ്മിറ്റിയിൽ അഡ്വാൻസ് തുകയായി എത്ര രൂപയാണ് അടക്കേണ്ടത്?</summary>
-            <div class="answer">1,52,300 രൂപ.</div>
-        </details>
-
-
-        <details>
-            <summary>ഇതിൽ മിസലേനിയസ് കുടിശ്ശിക (Miscellaneous Dues) എത്രയാണ്?</summary>
-            <div class="answer">2,000 രൂപ.</div>
-        </details>
-
-
-        <details>
-            <summary>പണം അടക്കേണ്ടത് എങ്ങനെയാണ്?</summary>
-            <div class="answer">ഓൺലൈൻ ആയോ SBI/UBI ബാങ്കുകൾ വഴിയോ.</div>
-        </details>
-
-
-        <details>
-            <summary>ബാക്കി തുക എങ്ങനെയാണ് അടക്കേണ്ടത്?</summary>
-            <div class="answer">രണ്ട് ഗഡുക്കളായി അടക്കണം.</div>
-        </details>
-
-
-        <details>
-            <summary>ആദ്യ ഗഡുവായി എത്ര തുകയാണ് അടക്കേണ്ടത്?</summary>
-            <div class="answer">1,25,000 രൂപ.</div>
-        </details>
-
-
-        <details>
-            <summary>ബാക്കി തുക അടക്കാനുള്ള അവസാന തീയതി എപ്പോഴാണ്?</summary>
-            <div class="answer">ഏകദേശം 2026 ഡിസംബർ 31-നകം.</div>
-        </details>
-
-
-        <details>
-            <summary>ബാങ്ക് അക്കൗണ്ട് വിവരങ്ങൾ നൽകേണ്ടത് നിർബന്ധമാണോ?</summary>
-            <div class="answer">അതെ, RTGS/NEFT വഴി റീഫണ്ട് ലഭിക്കാൻ നിർബന്ധമാണ്.</div>
-        </details>
-
-
-        <details>
-            <summary>സൗദി വിസ ഫീസ് ആര് നൽകണം?</summary>
-            <div class="answer">തീർത്ഥാടകർ തന്നെ നൽകണം.</div>
-        </details>
-
-
-        <details>
-            <summary>അപേക്ഷ പിൻവലിച്ചാൽ പണം തിരികെ ലഭിക്കുമോ?</summary>
-            <div class="answer">നിയമപ്രകാരമുള്ള പിഴകൾ ഈടാക്കിയ ശേഷം ബാക്കി തുക ലഭിക്കും.</div>
-        </details>
-
-
-        <details>
-            <summary>മരണം മൂലമോ അസുഖം മൂലമോ റദ്ദാക്കിയാൽ ഇളവുണ്ടോ?</summary>
-            <div class="answer">10 ദിവസത്തിനകം അറിയിച്ചാൽ പിഴയിൽ ഇളവ് ലഭിക്കും (2300 രൂപ മാത്രം കുറയ്ക്കും).</div>
-        </details>
-
-
-        <details>
-            <summary>30.09.2026-ന് മുൻപ് യാത്ര റദ്ദാക്കിയാൽ എത്ര രൂപ പിഴ ഈടാക്കും?</summary>
-            <div class="answer">5,000 രൂപ.</div>
-        </details>
-
-
-        <details>
-            <summary>2027 ജനുവരി 31-ന് ശേഷം അപേക്ഷ റദ്ദാക്കിയാൽ റീഫണ്ട് ലഭിക്കുമോ?</summary>
-            <div class="answer">ഇല്ല, യാതൊരു റീഫണ്ടും ലഭിക്കില്ല.</div>
-        </details>
-
-
-        <details>
-            <summary>എത്ര തുകയ്ക്ക് മുകളിലുള്ള കാഷ് കൊണ്ടുപോയാൽ ഡിക്ലയർ ചെയ്യണം?</summary>
-            <div class="answer">ഒരു കുടുംബത്തിന് 60,000 റിയാലോ അതിന് മുകളിലോ കൊണ്ടുപോയാൽ.</div>
-        </details>
-
-
-        <details>
-            <summary>നറുക്കെടുപ്പിൽ (Qurrah) ഒന്നാം മുൻഗണന ആർക്കാണ്?</summary>
-            <div class="answer">65 വയസ്സിന് മുകളിലുള്ളവർക്കും അവരുടെ സഹായികൾക്കും.</div>
-        </details>
-
-
-        <details>
-            <summary>നറുക്കെടുപ്പിലെ രണ്ടാം മുൻഗണന ആർക്കാണ്?</summary>
-            <div class="answer">45 മുതൽ 65 വയസ്സുവരെയുള്ള മഹ്റം ഇല്ലാത്ത സ്ത്രീകൾക്ക് (LWM).</div>
-        </details>
-
-
-        <details>
-            <summary>ജനറൽ കാറ്റഗറിയിൽ വെയിറ്റിംഗ് ലിസ്റ്റിൽ ഉള്ളവർക്ക് മുൻഗണന ലഭിക്കുമോ?</summary>
-            <div class="answer">കഴിഞ്ഞ വർഷത്തെ വെയിറ്റിംഗ് ലിസ്റ്റിലുള്ള ആദ്യത്തെ 20% പേർക്ക് മുൻഗണനയുണ്ട്.</div>
-        </details>
-
-
-        <details>
-            <summary>നറുക്കെടുപ്പ് രീതി എങ്ങനെയാണ്?</summary>
-            <div class="answer">കമ്പ്യൂട്ടറൈസ്ഡ് ഡിജിറ്റൽ റാൻഡം സെലക്ഷൻ വഴിയാണ്.</div>
-        </details>
-
-
-        <details>
-            <summary>കവർ നറുക്കെടുപ്പിന് ശേഷം വിഭജിക്കാൻ (Split) സാധിക്കുമോ?</summary>
-            <div class="answer">ഇല്ല, സാധിക്കില്ല.</div>
-        </details>
-
-
-        <details>
-            <summary>സൗദിയിൽ വെച്ച് മരണം സംഭവിച്ചാൽ വിമാനയാത്രാ തുക തിരികെ ലഭിക്കുമോ?</summary>
-            <div class="answer">ഒരു വശത്തേക്കുള്ള യാത്രാ തുക നോമിനിക്ക് നൽകും.</div>
-        </details>
-
-
-        <details>
-            <summary>മക്കയിലെ ഹോട്ടൽ കാറ്റഗറി താമസത്തിന് ഏകദേശം എത്ര റിയാൽ ആകും?</summary>
-            <div class="answer">2,500 സൗദി റിയാൽ.</div>
-        </details>
-
-
-        <details>
-            <summary>ഷോർട്ട് ഹജ്ജ് പാക്കേജിൽ മദീനയിലെ താമസത്തിന് എത്ര റിയാൽ ആകും?</summary>
-            <div class="answer">600 സൗദി റിയാൽ.</div>
-        </details>
-
-
-        <details>
-            <summary>ബലിയറുക്കാൻ (അദാഹി) എത്ര റിയാൽ ആണ് ചെലവ് വരുന്നത്?</summary>
-            <div class="answer">720 സൗദി റിയാൽ.</div>
-        </details>
-
-</div>
-<div class="category-card">
-<h2 class="category-title">യാത്രാ വിവരങ്ങളും ലഗേജും (Flights & Luggage)</h2>
-
-        <details>
-            <summary>ഇന്ത്യയിൽ നിന്ന് എത്ര വിമാനത്താവളങ്ങൾ (Embarkation Points) ഉണ്ട്?</summary>
-            <div class="answer">19 വിമാനത്താവളങ്ങൾ.</div>
-        </details>
-
-
-        <details>
-            <summary>വിമാനത്താവളം തിരഞ്ഞെടുക്കാൻ എത്ര ഓപ്ഷനുകൾ ലഭിക്കും?</summary>
-            <div class="answer">2 മുൻഗണനാ ഓപ്ഷനുകൾ നൽകാം.</div>
-        </details>
-
-
-        <details>
-            <summary>എംബാർക്കേഷൻ പോയിന്റ് (യാത്രാ വിമാനത്താവളം) മാറ്റാൻ സാധിക്കുമോ?</summary>
-            <div class="answer">ഇല്ല, അത്തരം അപേക്ഷകൾ സ്വീകരിക്കില്ല.</div>
-        </details>
-
-
-        <details>
-            <summary>അനുവദിച്ച ശേഷം വിമാനത്താവളം മാറ്റാൻ സാധിക്കുമോ?</summary>
-            <div class="answer">ഇല്ല.</div>
-        </details>
-
-
-        <details>
-            <summary>വിമാനം പുറപ്പെടുന്ന സമയം ആര് തീരുമാനിക്കും?</summary>
-            <div class="answer">ഹജ്ജ് കമ്മിറ്റി തീരുമാനിക്കും, യാത്രക്കാർക്ക് മാറ്റാൻ കഴിയില്ല.</div>
-        </details>
-
-
-        <details>
-            <summary>ഫ്ലൈറ്റിന് എത്ര സമയം മുൻപ് എയർപോർട്ടിൽ എത്തണം?</summary>
-            <div class="answer">6 മണിക്കൂർ മുൻപ് എത്തണം.</div>
-        </details>
-
-
-        <details>
-            <summary>തിരികെ വരുമ്പോഴുള്ള ലഗേജ് ചെക്ക്-ഇൻ എങ്ങനെയാണ്?</summary>
-            <div class="answer">മടക്കയാത്രയ്ക്ക് 48 മണിക്കൂർ മുൻപ് ലഗേജ് താമസസ്ഥലത്ത് നിന്ന് ശേഖരിക്കും.</div>
-        </details>
-
-
-        <details>
-            <summary>വിമാനത്തിൽ വെച്ച് അംഗശുദ്ധി വരുത്തുമ്പോൾ എന്താണ് ശ്രദ്ധിക്കേണ്ടത്?</summary>
-            <div class="answer">വെള്ളം തറയിൽ വീഴാതെ ശ്രദ്ധിക്കണം.</div>
-        </details>
-
-
-        <details>
-            <summary>മൊത്തം ഹജ്ജ് യാത്ര എത്ര ദിവസമായിരിക്കും?</summary>
-            <div class="answer">സാധാരണ പാക്കേജിൽ 35 മുതൽ 45 ദിവസം വരെ.</div>
-        </details>
-
-
-        <details>
-            <summary>ഷോർട്ട് ഹജ്ജ് പാക്കേജ് (Short Haj) എത്ര ദിവസമാണ്?</summary>
-            <div class="answer">ഏകദേശം 20 ദിവസം.</div>
-        </details>
-
-
-        <details>
-            <summary>ഷോർട്ട് ഹജ്ജ് പാക്കേജിൽ എത്ര പേർക്ക് അവസരം ലഭിക്കും?</summary>
-            <div class="answer">പരമാവധി 10,000 പേർക്ക്.</div>
-        </details>
-
-
-        <details>
-            <summary>ലഗേജായി എത്ര പെട്ടികൾ കൊണ്ടുപോകാം?</summary>
-            <div class="answer">20 കിലോ വീതമുള്ള 2 സ്യൂട്ട്കേസുകൾ.</div>
-        </details>
-
-
-        <details>
-            <summary>സ്യൂട്ട്കേസിന്റെ പരമാവധി അളവ് എത്രയാണ്?</summary>
-            <div class="answer">75cm x 55cm x 28cm.</div>
-        </details>
-
-
-        <details>
-            <summary>ഹാൻഡ് ബാഗിന്റെ ഭാരം എത്രയായിരിക്കണം?</summary>
-            <div class="answer">പരമാവധി 7 കിലോ (അളവ്: 55cm x 40cm x 23cm).</div>
-        </details>
-
-
-        <details>
-            <summary>അനുവദിച്ചതിലും കൂടുതൽ ലഗേജ് കൊണ്ടുപോകാമോ?</summary>
-            <div class="answer">ഇല്ല, എയർലൈൻ അനുവദിക്കില്ല.</div>
-        </details>
-
-
-        <details>
-            <summary>സംസം വെള്ളം ലഗേജിൽ കൊണ്ടുപോകാമോ?</summary>
-            <div class="answer">പാടില്ല, തിരികെ എത്തുമ്പോൾ എയർപോർട്ടിൽ നിന്ന് 5 ലിറ്റർ സംസം സൗജന്യമായി നൽകും.</div>
-        </details>
-
-
-        <details>
-            <summary>ബാഗേജ് നഷ്ടപ്പെട്ടാൽ ആരോടാണ് പരാതിപ്പെടേണ്ടത്?</summary>
-            <div class="answer">എയർലൈൻസിന്റെ ലോസ്റ്റ് ബാഗേജ് ഡെസ്കിൽ ഉടൻ റിപ്പോർട്ട് ചെയ്യണം (PIR).</div>
-        </details>
-
-
-        <details>
-            <summary>നഷ്ടപ്പെട്ട ബാഗേജിന് പരാതി നൽകാനുള്ള അവസാന തീയതി എന്നാണ്?</summary>
-            <div class="answer">31.08.2027.</div>
-        </details>
-
-
-        <details>
-            <summary>സ്റ്റേറ്റ് ഹജ്ജ് ഇൻസ്പെക്ടർമാരുടെ (SHI) സേവനം എങ്ങനെ ലഭിക്കും?</summary>
-            <div class="answer">ഓരോ 135 ഹാജിമാർക്കും ഒരാൾ എന്ന കണക്കിൽ SHI മാർ ഉണ്ടാകും.</div>
-        </details>
-
-
-        <details>
-            <summary>ഷോർട്ട് ഹജ്ജ് പാക്കേജിൽ മദീന താമസം എത്ര ദിവസമാണ്?</summary>
-            <div class="answer">2 മുതൽ 3 ദിവസങ്ങൾ മാത്രം.</div>
-        </details>
-
-
-        <details>
-            <summary>ഹജ്ജ് വിമാന സർവീസുകൾ എന്നാണ് തുടങ്ങുന്നത്?</summary>
-            <div class="answer">08.04.2027 മുതൽ ആരംഭിക്കാനാണ് സാധ്യത.</div>
-        </details>
-
-
-        <details>
-            <summary>മടക്കയാത്ര വിമാനങ്ങൾ എന്നാണ് അവസാനിക്കുന്നത്?</summary>
-            <div class="answer">20.06.2027-ൽ അവസാനിച്ചേക്കാം.</div>
-        </details>
-
-
-        <details>
-            <summary>മടക്കയാത്രക്കുള്ള ബോർഡിംഗ് പാസ് എപ്പോഴാണ് ലഭിക്കുക?</summary>
-            <div class="answer">പോകുമ്പോൾ തന്നെ മടക്കയാത്രക്കുള്ള ബോർഡിംഗ് പാസും ലഭിക്കും.</div>
-        </details>
-
-
-        <details>
-            <summary>അനുവദിക്കപ്പെട്ട ഫ്ലൈറ്റ് മിസ്സായാൽ എന്ത് ചെയ്യണം?</summary>
-            <div class="answer">അടുത്ത ഫ്ലൈറ്റിൽ പോകാൻ ഒരു വശത്തേക്കുള്ള ടിക്കറ്റ് ചാർജ് നൽകേണ്ടി വരും.</div>
-        </details>
-
-
-        <details>
-            <summary>സൗദിയിൽ വെച്ച് മരണം സംഭവിച്ചാൽ എന്താണ് നടപടി?</summary>
-            <div class="answer">സൗദി നിയമപ്രകാരം അവിടെത്തന്നെ കബറടക്കുകയും മരണ സർട്ടിഫിക്കറ്റ് നാട്ടിൽ നൽകുകയും ചെയ്യും.</div>
-        </details>
-
-</div>
-<div class="category-card">
-<h2 class="category-title">താമസസൗകര്യങ്ങളും ആരോഗ്യവും (Accommodation & Health)</h2>
-
-        <details>
-            <summary>മക്കയിൽ ഒരു ഹാജിക്ക് എത്ര സ്ഥലമാണ് ലഭിക്കുക?</summary>
-            <div class="answer">4 സ്ക്വയർ മീറ്റർ സ്ഥലം.</div>
-        </details>
-
-
-        <details>
-            <summary>മക്കയിൽ സ്ത്രീകൾക്കും പുരുഷന്മാർക്കും ഒരേ മുറിയാണോ?</summary>
-            <div class="answer">അല്ല, സൗദി നിയമപ്രകാരം പ്രത്യേകം മുറികളാണ് നൽകുക.</div>
-        </details>
-
-
-        <details>
-            <summary>താമസസ്ഥലത്ത് നിന്ന് ഹറമിലേക്ക് വാഹനസൗകര്യം ഉണ്ടോ?</summary>
-            <div class="answer">ഉണ്ട്, റൗണ്ട് ദ ക്ലോക്ക് ബസ് സൗകര്യം (സലവാത്ത്) ലഭിക്കും.</div>
-        </details>
-
-
-        <details>
-            <summary>മിനായിൽ താമസസൗകര്യം എങ്ങനെയാണ്?</summary>
-            <div class="answer">ടെന്റുകളിലാണ് താമസം (ഒരാൾക്ക് 0.98 സ്ക്വയർ മീറ്റർ സ്ഥലം).</div>
-        </details>
-
-
-        <details>
-            <summary>മിനായിൽ കട്ടിലുകൾ ലഭിക്കുമോ?</summary>
-            <div class="answer">ഇല്ല, നിലത്ത് വിരിക്കാനുള്ള മെത്തയാണ് നൽകുക.</div>
-        </details>
-
-
-        <details>
-            <summary>മിനായിൽ നിന്ന് അറഫയിലേക്കുള്ള യാത്ര എങ്ങനെയാണ്?</summary>
-            <div class="answer">ചിലർക്ക് മെട്രോ ട്രെയിനും മറ്റുള്ളവർക്ക് ബസ് വഴിയും.</div>
-        </details>
-
-
-        <details>
-            <summary>അറഫയിൽ എ.സി സൗകര്യം ഉണ്ടോ?</summary>
-            <div class="answer">എ.സി ഉണ്ടെങ്കിലും കടുത്ത ചൂടും തിരക്കും കാരണം തണുപ്പ് കുറയാൻ സാധ്യതയുണ്ട്.</div>
-        </details>
-
-
-        <details>
-            <summary>മദീനയിലെ താമസസ്ഥലം എവിടെയായിരിക്കും?</summary>
-            <div class="answer">പ്രധാനമായും ഹറമിനടുത്തുള്ള മർക്കസിയ്യ ഏരിയയിലായിരിക്കും.</div>
-        </details>
-
-
-        <details>
-            <summary>റുബാത്ത് (Rubat) താമസം ലഭിക്കുമോ?</summary>
-            <div class="answer">അർഹതപ്പെട്ടവർക്ക് സൗദി നിയമങ്ങൾക്ക് വിധേയമായി ലഭിക്കും.</div>
-        </details>
-
-
-        <details>
-            <summary>ഹാജിമാർക്ക് സിം കാർഡ് ഹജ്ജ് കമ്മിറ്റി നൽകുമോ?</summary>
-            <div class="answer">ഇല്ല, ഹാജിമാർ സ്വന്തമായി എടുക്കണം.</div>
-        </details>
-
-
-        <details>
-            <summary>സ്മാർട്ട്ഫോൺ നിർബന്ധമാണോ?</summary>
-            <div class="answer">അതെ, കവർ ഹെഡിന്റെ കയ്യിൽ ഇന്റർനാഷണൽ റോമിംഗ് ഉള്ള ഒരു സ്മാർട്ട്ഫോൺ (Android/iPhone) നിർബന്ധമാണ്.</div>
-        </details>
-
-
-        <details>
-            <summary>സിം കാർഡിൽ എത്ര ഡാറ്റ ഉണ്ടായിരിക്കണം?</summary>
-            <div class="answer">പ്രതിദിനം കുറഞ്ഞത് 2GB ഡാറ്റ വേണം.</div>
-        </details>
-
-
-        <details>
-            <summary>താമസസ്ഥലം മാറ്റാൻ ആവശ്യപ്പെടാൻ സാധിക്കുമോ?</summary>
-            <div class="answer">ഇല്ല, അനുവദിക്കില്ല.</div>
-        </details>
-
-
-        <details>
-            <summary>ബലിയറുക്കൽ (Qurbani/Adahi) എങ്ങനെയാണ് നടത്തേണ്ടത്?</summary>
-            <div class="answer">സൗദി സർക്കാർ അംഗീകരിച്ച ഏജൻസികൾ വഴി മാത്രം.</div>
-        </details>
-
-
-        <details>
-            <summary>ബലിയറുക്കാനുള്ള പണം ഹജ്ജ് കമ്മിറ്റി വഴി അടക്കാമോ?</summary>
-            <div class="answer">അതെ, അപേക്ഷയോടൊപ്പം ഈ ഓപ്ഷൻ തിരഞ്ഞെടുക്കാം.</div>
-        </details>
-
-
-        <details>
-            <summary>മെഡിക്കൽ സ്ക്രീനിംഗ് എത്ര തവണയുണ്ട്?</summary>
-            <div class="answer">തിരഞ്ഞെടുക്കപ്പെടുമ്പോഴും യാത്രയ്ക്ക് മുൻപുമായി രണ്ട് ഘട്ടങ്ങളിൽ.</div>
-        </details>
-
-
-        <details>
-            <summary>ആരോഗ്യ സർട്ടിഫിക്കറ്റ് (HAT Card) നൽകുന്നത് ആരാണ്?</summary>
-            <div class="answer">സ്റ്റേറ്റ് ഹജ്ജ് കമ്മിറ്റി.</div>
-        </details>
-
-
-        <details>
-            <summary>വാക്സിനേഷൻ നിർബന്ധമാണോ?</summary>
-            <div class="answer">അതെ, നിർദ്ദേശിക്കപ്പെട്ട വാക്സിനുകൾ നിർബന്ധമായും എടുത്തിരിക്കണം.</div>
-        </details>
-
-
-        <details>
-            <summary>മണ്ണെണ്ണ, പെട്രോൾ തുടങ്ങിയവ കൊണ്ടുപോകാമോ?</summary>
-            <div class="answer">ഇല്ല, കർശനമായി നിരോധിച്ചിരിക്കുന്നു.</div>
-        </details>
-
-
-        <details>
-            <summary>നിരോധിക്കപ്പെട്ട മരുന്നുകളും വസ്തുക്കളും ഏതെല്ലാം?</summary>
-            <div class="answer">വയാഗ്ര, കസ്-കസ്, സിസ്റ്റോൺ, മയക്കുമരുന്നുകൾ, ഗുട്ക എന്നിവ.</div>
-        </details>
-
-
-        <details>
-            <summary>ഭക്ഷണം, അച്ചാർ, എണ്ണ എന്നിവ കൊണ്ടുപോകാമോ?</summary>
-            <div class="answer">പാകം ചെയ്തതോ അല്ലാത്തതോ ആയ ഭക്ഷണസാധനങ്ങൾ കൊണ്ടുപോകാൻ പാടില്ല. മുറികളിൽ പാചകം ചെയ്യുന്നതും നിരോധിച്ചിരിക്കുന്നു.</div>
-        </details>
-
-
-        <details>
-            <summary>സൗദിയിൽ വെച്ച് ബിസിനസ്സ് ചെയ്യാൻ സാധിക്കുമോ?</summary>
-            <div class="answer">ഇല്ല, തീർത്ഥാടകർക്ക് കച്ചവടം ചെയ്യാൻ സൗദി സർക്കാർ അനുമതി നൽകുന്നില്ല.</div>
-        </details>
-
-</div>
     </div>
 
-    <div class="footer">
-        <strong>Haj 2027 (1448 Hijri)</strong><br>
-        Based on the official Guidelines by the Haj Committee of India.
+    <div class="no-results" id="noResults">
+        🔍 ഒരു ഫലവും കണ്ടെത്താനായില്ല.
     </div>
 
-</body>
+    <footer class="footer">
+        <strong>🕋 Haj 2027 (1448 H) - ഔദ്യോഗിക മാർഗ്ഗനിർദ്ദേശങ്ങൾ FAQ</strong><br>
+        Source: Haj Committee of India (HCoI), Ministry of Minority Affairs, Government of India<br>
+        <em>www.hajcommittee.gov.in സന്ദർശിക്കുക</em>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // ============ FAQ Box Toggle ============
+        document.querySelectorAll('.faq-box').forEach(box => {
+            const question = box.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                const isOpen = box.classList.contains('open');
+                // Optional: close others in same sub-section for accordion behavior
+                // box.parentElement.querySelectorAll('.faq-box.open').forEach(b => b.classList.remove('open'));
+                box.classList.toggle('open');
+            });
+        });
+
+        // ============ Tab Navigation ============
+        const tabs = document.querySelectorAll('.nav-tab');
+        const cards = document.querySelectorAll('.category-card');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const targetId = tab.getAttribute('data-target');
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                cards.forEach(card => {
+                    if (card.id === targetId) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+                // Scroll active tab into view
+                tab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                window.scrollTo({ top: 120, behavior: 'smooth' });
+            });
+        });
+
+        // ============ Search ============
+        const searchInput = document.getElementById('searchInput');
+        const searchClear = document.getElementById('searchClear');
+        const noResults = document.getElementById('noResults');
+
+        function clearSearch() {
+            searchInput.value = '';
+            searchClear.classList.remove('visible');
+            // Reset: show only active tab
+            const activeTab = document.querySelector('.nav-tab.active');
+            const targetId = activeTab.getAttribute('data-target');
+            cards.forEach(card => {
+                card.classList.toggle('hidden', card.id !== targetId);
+            });
+            document.querySelectorAll('.faq-box').forEach(b => {
+                b.style.display = '';
+                b.classList.remove('open');
+            });
+            document.querySelectorAll('.sub-section').forEach(s => s.style.display = '');
+            noResults.style.display = 'none';
+        }
+
+        searchClear.addEventListener('click', clearSearch);
+
+        searchInput.addEventListener('input', function() {
+            const query = this.value.toLowerCase().trim();
+            searchClear.classList.toggle('visible', query.length > 0);
+
+            if (!query) {
+                clearSearch();
+                return;
+            }
+
+            // Show all categories for search
+            cards.forEach(card => card.classList.remove('hidden'));
+            // Auto-open matching FAQ boxes
+            let foundCount = 0;
+            document.querySelectorAll('.faq-box').forEach(box => {
+                const text = (box.textContent || '').toLowerCase();
+                if (text.includes(query)) {
+                    box.style.display = '';
+                    box.classList.add('open');
+                    foundCount++;
+                } else {
+                    box.style.display = 'none';
+                    box.classList.remove('open');
+                }
+            });
+
+            // Hide empty sub-sections
+            document.querySelectorAll('.sub-section').forEach(sec => {
+                const visible = Array.from(sec.querySelectorAll('.faq-box')).filter(d => d.style.display !== 'none');
+                sec.style.display = visible.length > 0 ? '' : 'none';
+            });
+
+            // Hide empty category cards
+            cards.forEach(card => {
+                const visibleSubs = Array.from(card.querySelectorAll('.sub-section')).filter(s => s.style.display !== 'none');
+                card.style.display = visibleSubs.length > 0 ? '' : 'none';
+            });
+
+            noResults.style.display = foundCount === 0 ? 'block' : 'none';
+            window.scrollTo({ top: 120, behavior: 'smooth' });
+        });
+
+        // ============ Back to Top ============
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            backToTop.classList.toggle('visible', window.scrollY > 400);
+        });
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a1a85f77af60d1f8',t:'MTc4Mzk0NjYwMg=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
