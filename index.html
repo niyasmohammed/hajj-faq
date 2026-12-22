@@ -322,6 +322,29 @@
         }
         .back-to-top.visible { display: flex; align-items: center; justify-content: center; }
         .back-to-top:active { transform: scale(0.9); }
+
+        /* ===== v2 beautiful easy interface (2026-12-22) ===== */
+        :root{--green:#14532d;--green2:#16a34a;--gold:#c9a227;--bg:#f6f7f2;--card:#fff;--ink:#1f2937;--muted:#6b7280}
+        body{background:var(--bg);color:var(--ink);font-size:17px}
+        .header{background:linear-gradient(160deg,#052e16,#14532d 55%,#166534);padding:34px 16px 26px;border-bottom:none;border-radius:0 0 28px 28px;box-shadow:0 8px 24px #14532d33}
+        .header h1{font-size:1.9em;letter-spacing:.2px}
+        .header .subtitle{color:#bbf7d0;font-size:1em}
+        .search-bar{background:transparent;box-shadow:none;padding:14px 14px 6px}
+        .search-wrap input{border:none;border-radius:999px;padding:16px 46px;box-shadow:0 4px 18px #00000014;font-size:17px}
+        .nav-tabs{background:transparent;box-shadow:none;border-bottom:none;top:76px}
+        .nav-tab{background:#fff;border:1px solid #e5e7eb;border-radius:999px;margin:6px 4px;padding:10px 16px;box-shadow:0 1px 4px #0000000d}
+        .nav-tab.active{background:var(--green);color:#fff;border-color:var(--green)}
+        .category-card{background:var(--card);border-radius:20px;box-shadow:0 4px 20px #0000000d;border:1px solid #eef0e9;margin:14px auto;max-width:860px}
+        .faq-box{border:1px solid #eef0e9;border-radius:16px;margin:10px 0;overflow:hidden;background:#fcfdfb}
+        .faq-question{padding:16px 18px;font-weight:700;font-size:1.02em;cursor:pointer}
+        .faq-answer-inner{padding:4px 18px 18px;line-height:1.85;color:#374151}
+        .faq-box.open{border-color:#bbf7d0;background:#f0fdf4}
+        #easyBar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:8px 12px 2px}
+        #easyBar button{border:1px solid #d1d5db;background:#fff;border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer;font-size:15px}
+        #easyBar button:active{background:#dcfce7}
+        body.big-text{font-size:20px}
+        body.big-text .faq-answer-inner{line-height:2}
+        @media(max-width:640px){.header h1{font-size:1.55em}body{font-size:16.5px}}
     </style>
 </head>
 <body>
@@ -2008,5 +2031,17 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         });
     </script>
+
+<script>
+(function(){
+ var bar=document.createElement('div');bar.id='easyBar';
+ bar.innerHTML='<button type="button" id="txtBtn">A+ വലിയ അക്ഷരം</button><button type="button" id="openAllBtn">എല്ലാം തുറക്കുക</button><button type="button" id="closeAllBtn">എല്ലാം അടയ്ക്കുക</button>';
+ var search=document.querySelector('.search-bar');
+ if(search&&search.parentNode)search.parentNode.insertBefore(bar,search.nextSibling);
+ document.getElementById('txtBtn').onclick=function(){document.body.classList.toggle('big-text');this.textContent=document.body.classList.contains('big-text')?'A- സാധാരണ അക്ഷരം':'A+ വലിയ അക്ഷരം';};
+ document.getElementById('openAllBtn').onclick=function(){document.querySelectorAll('.faq-box').forEach(function(b){if(b.offsetParent!==null)b.classList.add('open')});};
+ document.getElementById('closeAllBtn').onclick=function(){document.querySelectorAll('.faq-box.open').forEach(function(b){b.classList.remove('open')});window.scrollTo({top:0,behavior:'smooth'});};
+})();
+</script>
 </body>
 </html>
